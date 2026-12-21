@@ -106,6 +106,12 @@ header .logo svg{width:48px;height:48px;flex:none}
 .ladder li.won{background:var(--paint);color:#1b1b1b}
 .ladder li.won b{color:#1b1b1b}
 @media(max-width:420px){.ladder li{grid-template-columns:6em minmax(0,1fr)}.ladder li span:last-child{grid-column:1/-1}}
+main>.acct{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;background:var(--tar2);border-radius:12px;padding:12px 14px;margin-bottom:16px}
+.acct p{margin:0;flex:1 1 260px}
+.acct small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.acct .btn{min-height:44px}
+.acct .btn.warn{border-color:var(--cone);color:var(--cone)}
+.acct .btn.warn.armed{background:var(--cone);color:#1b1b1b}
 footer{padding-block:20px 32px;color:var(--mute);font-size:14px}
 .hide{display:none!important}
 .overlay{font-family:Bungee,Impact,sans-serif}
@@ -125,6 +131,12 @@ footer{padding-block:20px 32px;color:var(--mute);font-size:14px}
 </header>
 
 <main class="wrap">
+  <div class="acct hide" id="acct">
+    <p><span id="acct-t">Playing as a guest. Your progress lives in this browser only.</span><small id="acct-s">Sign in to keep your streak, cards and record on every device.</small></p>
+    <button class="btn go" id="acct-in">Sign in with Google</button>
+    <button class="btn hide" id="acct-out">Sign out</button>
+    <button class="btn warn hide" id="acct-del">Delete account</button>
+  </div>
   <section id="v-puzzle" class="game" aria-label="Today's Bay">
     <div class="board"><svg id="pz" viewBox="0 0 600 480" role="img" aria-label="Puzzle pitch"></svg>
       <div class="cover hide" id="pz-cover"><h3 id="pz-cover-t">Today's Bay</h3><p>Time attack. The clock starts the moment you reveal the board and keeps running across all three tries. Solve it faster for rarer cards in today's match.</p><button class="btn go" id="pz-start">Reveal and start the clock</button></div></div>
@@ -184,14 +196,14 @@ footer{padding-block:20px 32px;color:var(--mute);font-size:14px}
   </div>
 </section>
 
-<footer><div class="wrap">Bay Five, version 1. Your team is Car Park FC. Squad, rivals and puzzles are made up. Progress is saved in this browser only.</div></footer>
+<footer><div class="wrap">Bay Five, version 1. Your team is Car Park FC. Squad, rivals and puzzles are made up. Sign-in is optional. If you sign in with Google, your game progress is stored with your account ID in Google Firebase so it syncs across devices, and Firebase keeps your name and email to run the sign-in. Nothing is stored for guests beyond this browser. Delete your account and data any time with the button at the top.</div></footer>
 
 <script type="module">
 {
 const $=s=>document.querySelector(s);
 const NS='http://www.w3.org/2000/svg';
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}window.__baySync?.()}};
 const el=(tag,at={},txt)=>{const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);if(txt!=null)e.textContent=txt;return e};
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -877,8 +889,116 @@ function start(data){
 }
 window.claude?.hot?.snapshot(()=>({day:DAY,pz:{st:P.st,acts:P.acts,codes:P.codes},M}));
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+window.__bayRefresh=()=>{
+  const nd=store.get(dayKey,null);
+  if(nd){for(const k of Object.keys(D))delete D[k];Object.assign(D,nd)}
+  ladderKey='';cover();if(D.startAt||D.done)draw(P.st);ui();
+  if(D.done&&!P.busy)say(D.won?`Solved today in ${D.best} touches, ${fmt(D.time)}: ${tierOf(D.time,D.best===PZ.par).name}. New puzzle tomorrow.`:'No tries left today. New puzzle tomorrow.',D.won?'good':'bad');
+  if(M&&!M.started&&M.luck!==luckNow()){M.luck=luckNow();dealHand(M);matchIntro()}
+  if(M)mui();
+};
 window.__cpfc={get P(){return P},PZ,act,generate,hash,deal:dealHand,CARD,get M(){return M},tick,play};
 }
+</script>
+<script type="module">
+/* Optional Google sign-in and cross-device sync (Firebase). Guests stay local-only. */
+const B='https://www.gstatic.com/firebasejs/13.4.0/';
+const cfg={apiKey:'AIzaSyAErkAJTwBphn-NY_TvnuxHLl8c5t6_hF8',authDomain:'bay-five.firebaseapp.com',projectId:'bay-five',storageBucket:'bay-five.firebasestorage.app',messagingSenderId:'119229603570',appId:'1:119229603570:web:97985c49b2870add463a6b'};
+const $=s=>document.querySelector(s);
+const LS={
+  keys(){const o=[];try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('cpfc-'))o.push(k)}}catch{}return o},
+  get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},
+  set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}},
+  clear(){for(const k of this.keys())try{localStorage.removeItem(k)}catch{}}
+};
+function local(){
+  const o={days:{},stats:null,cards:null,record:null};
+  for(const k of LS.keys()){const v=LS.get(k);if(k.startsWith('cpfc-day-'))o.days[k.slice(9)]=v;else if(k==='cpfc-stats')o.stats=v;else if(k==='cpfc-cards')o.cards=v;else if(k==='cpfc-record')o.record=v}
+  return o;
+}
+function mergeDay(a,b){
+  if(!a)return b;if(!b)return a;
+  if(!!a.won!==!!b.won)return a.won?a:b;
+  if(!!a.done!==!!b.done)return a.done?a:b;
+  const ta=a.tries?.length||0,tb=b.tries?.length||0;if(ta!==tb)return ta>tb?a:b;
+  if(a.startAt&&b.startAt)return a.startAt<=b.startAt?a:b;
+  return a.startAt?a:b;
+}
+const maxOf=(a,b)=>{if(!a&&!b)return null;const o={...(a||{})};for(const k in b||{})o[k]=Math.max(o[k]||0,b[k]||0);return o};
+function mergeStats(a,b){if(!a)return b||null;if(!b)return a;const w=(a.last||'')>=(b.last||'')?a:b;return{...w,best:Math.max(a.best||0,b.best||0),played:Math.max(a.played||0,b.played||0)}}
+function merge(l,c){
+  const days={...(c.days||{})};for(const d in l.days)days[d]=mergeDay(l.days[d],days[d]);
+  return{days,stats:mergeStats(l.stats,c.stats),cards:maxOf(l.cards,c.cards),record:maxOf(l.record,c.record)};
+}
+function apply(m){
+  for(const d in m.days)if(m.days[d])LS.set('cpfc-day-'+d,m.days[d]);
+  if(m.stats)LS.set('cpfc-stats',m.stats);if(m.cards)LS.set('cpfc-cards',m.cards);if(m.record)LS.set('cpfc-record',m.record);
+}
+const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+let fb=null,user=null,timer=0,busy=false,again=false;
+const signedIn=()=>user&&!user.isAnonymous;
+function note(t){$('#acct-s').textContent=t}
+function render(){
+  const on=signedIn();
+  $('#acct-t').textContent=on?`Signed in as ${(user.displayName||'player').split(' ')[0]}.`:'Playing as a guest. Your progress lives in this browser only.';
+  if(!on)note('Sign in to keep your streak, cards and record on every device.');
+  $('#acct-in').classList.toggle('hide',on);
+  $('#acct-out').classList.toggle('hide',!on);
+  $('#acct-del').classList.toggle('hide',!on);
+}
+const ref=()=>fb.fs.doc(fb.db,'users',user.uid);
+async function sync(){
+  if(!signedIn())return;
+  if(busy){again=true;return}
+  busy=true;note('Saving…');
+  try{
+    const snap=await fb.fs.getDoc(ref());
+    const cloud=snap.exists()?JSON.parse(snap.data().data||'{}'):{};
+    const mine=local(),m=merge(mine,cloud);
+    if(!same(m,mine)){apply(m);window.__bayRefresh?.()}
+    if(!same(m,cloud))await fb.fs.setDoc(ref(),{data:JSON.stringify(m),updatedAt:fb.fs.serverTimestamp()});
+    note('Progress saved to your account. It syncs on every device you sign in on.');
+  }catch(e){console.warn('Bay Five sync',e);note('Could not save to your account just now. Your progress is still safe in this browser.')}
+  busy=false;if(again){again=false;sync()}
+}
+window.__baySync=()=>{if(!signedIn())return;clearTimeout(timer);timer=setTimeout(sync,1500)};
+function friendly(e){
+  const c=e?.code||'';
+  if(c.includes('popup-closed')||c.includes('cancelled-popup'))return null;
+  if(c.includes('popup-blocked'))return 'Your browser blocked the sign-in window. Allow pop-ups for this site and try again.';
+  if(c.includes('unauthorized-domain'))return 'Sign-in is not set up for this web address yet.';
+  if(c.includes('network'))return 'No connection. Try again when you are back online.';
+  return 'Sign-in did not work. Try again.';
+}
+$('#acct-in').addEventListener('click',async()=>{
+  if(!fb)return;
+  try{await fb.auth.signInWithPopup(fb.A,new fb.auth.GoogleAuthProvider())}
+  catch(e){const t=friendly(e);if(t)note(t)}
+});
+$('#acct-out').addEventListener('click',async()=>{
+  clearTimeout(timer);await sync();
+  await fb.auth.signOut(fb.A);
+  LS.clear();location.reload();
+});
+let armed=0;
+$('#acct-del').addEventListener('click',async e=>{
+  const b=e.currentTarget;
+  if(!armed){armed=setTimeout(()=>{armed=0;b.classList.remove('armed');b.textContent='Delete account'},5000);b.classList.add('armed');b.textContent='Tap again to delete everything';return}
+  clearTimeout(armed);armed=0;b.disabled=true;note('Deleting…');
+  try{
+    await fb.auth.reauthenticateWithPopup(user,new fb.auth.GoogleAuthProvider());
+    await fb.fs.deleteDoc(ref());
+    await fb.auth.deleteUser(user);
+    LS.clear();location.reload();
+  }catch(err){console.warn(err);b.disabled=false;b.classList.remove('armed');b.textContent='Delete account';note(friendly(err)?.replace('Sign-in did not work.','Deletion did not finish.')||'Deletion cancelled. Nothing was deleted.')}
+});
+try{
+  const [app,auth,fs]=await Promise.all([import(B+'firebase-app.js'),import(B+'firebase-auth.js'),import(B+'firebase-firestore-lite.js')]);
+  const a=app.initializeApp(cfg);
+  fb={auth,fs,A:auth.getAuth(a),db:fs.getFirestore(a)};
+  $('#acct').classList.remove('hide');render();
+  auth.onAuthStateChanged(fb.A,u=>{user=u;render();if(signedIn())sync()});
+}catch(e){/* Firebase not reachable here (offline, or a sandboxed preview): play on as a guest. */}
 </script>
 </body>
 </html>

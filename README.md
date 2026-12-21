@@ -17,6 +17,16 @@ A street football game in a single HTML file, no build step. Open `index.html` i
 
 **Ninety**: a 90-second 5-a-side match between Car Park FC and Park Lane Rovers. Set shape and passing style for free before kick-off. During the match your only calls are a hand of five one-use cards (Common, Rare, Epic, Legendary). Cards you draw are kept in a collection.
 
+## Accounts (optional)
+
+Guests play with progress saved in their browser only. "Sign in with Google" (Firebase Authentication) saves streak, daily results, card collection and match record to the player's account and merges them across devices. Signing out clears this browser's copy; "Delete account" removes the saved progress and the sign-in.
+
+- Firebase project: `bay-five`. Config is in the second `<script>` in `index.html`; these values are public by design.
+- Data: one Firestore document per player at `users/{uid}`, holding a JSON string of their progress. No name or email is written to the database.
+- Security rules: `firestore.rules`. Paste them into Firebase console → Firestore Database → Rules → Publish. Without them the database stays locked and sync fails.
+- `dean72667-ui.github.io` must be in Authentication → Settings → Authorized domains.
+- Inside a sandboxed preview where Firebase can't load, the sign-in bar is hidden and the game runs as guest-only.
+
 ## Notes
 
 - Progress (streak, daily result, card collection, match record) is saved in the browser's localStorage only.
