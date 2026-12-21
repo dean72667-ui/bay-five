@@ -23,7 +23,7 @@ Each puzzle has three stars: score it, score at par, score in under 30 seconds. 
 | 3+ | Guaranteed Rare |
 | 1+ | Better odds |
 
-**League**: Car Park FC's career in the Concrete League. Four divisions of eight (Car Park League, District League, City League, Premier Bay), seven matchdays a season, round robin. Top two go up, bottom two go down, and finishing top of the Premier Bay makes you champions. Every promotion lets you pick one of three permanent training upgrades for a kid. Each rival club has its own style (presses high, plays long, parks the bus, balanced) and strength. One league match a day; friendlies against a random club in your division are unlimited, use normal card odds, and don't count.
+**League**: Car Park FC's career against real English clubs. Four divisions of eight (League Two, League One, Championship, Premier League), each with seven real clubs from that tier as of the 2025-26 season, seven matchdays a season, round robin. Top two go up, bottom two go down, and finishing top of the Premier League makes you champions. Every promotion lets you pick one of three permanent training upgrades for a kid. Each club has its shirt colour, a style (presses high, plays long, parks the bus, balanced) and a strength rating. Their 5-a-side line-ups use made-up names. Edit `CLUBS` in `index.html` to change clubs as the real divisions change. One league match a day; friendlies against a random club in your division are unlimited, use normal card odds, and don't count.
 
 Matches are 90 seconds of 5-a-side. Set shape and passing style for free before kick-off; during the match your only calls are a hand of five one-use cards (Common, Rare, Epic, Legendary). Cards you draw are kept in a collection.
 
@@ -50,5 +50,5 @@ Guests play with progress saved in their browser only. "Sign in with Google" (Fi
 ## Notes
 
 - Guest progress (streak, daily results, career, card collection, match record) is saved in the browser's localStorage.
-- Balance: without cards, Car Park FC wins about 44% of matches in the Car Park League and about 24% in the Premier Bay (simulated). Tune `DIVS` ratings in `index.html`.
-- Squad, clubs, divisions and puzzles are made up.
+- Balance: without cards, Car Park FC wins about 40% of matches in League Two and about 18% in the Premier League (210 simulated matches per division). Tune the ratings in `CLUBS` in `index.html`.
+- Car Park FC, its squad and the puzzles are made up. Club names are real; no crests or logos are used.

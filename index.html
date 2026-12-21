@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bay Five</title>
-<meta name="claude:search" content="Bay Five is a street football game set in a car park. Every day brings three football puzzles, Warm-up, Tricky and Hard: score in three touches or fewer by passing, dribbling and shooting, earning up to three stars each for scoring, scoring at par and scoring in under 30 seconds. Stars decide how rare your hand of tactic cards is for that day's league match, where you manage Car Park FC up a four-division five-a-side league to the Premier Bay. Includes a tutorial, card collection and sound effects. Chalk pitch on dark asphalt with yellow paint, like a daily puzzle crossed with a football manager career mode.">
+<meta name="claude:search" content="Bay Five is a street football game set in a car park. Every day brings three football puzzles, Warm-up, Tricky and Hard: score in three touches or fewer by passing, dribbling and shooting, earning up to three stars each for scoring, scoring at par and scoring in under 30 seconds. Stars decide how rare your hand of tactic cards is for that day's league match, where you take Car Park FC up four divisions of real English clubs, from League Two to the Premier League. Includes a tutorial, card collection and sound effects. Chalk pitch on dark asphalt with yellow paint, like a daily puzzle crossed with a football manager career mode.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
@@ -685,7 +685,7 @@ const TSTEPS=[
   {k:'Dribble',hi:'ring',allow:['drib'],t:'The faded figures show where defenders move after your touch. Tap open space inside Kai\'s dashed circle to carry the ball towards goal. Keep clear of the orange ring or you\'ll be tackled.'},
   {k:'Shoot',hi:'goal',allow:['shot','drib'],t:'Tap inside the goal to shoot. Aim for a corner, away from the keeper in green. Too far out? Dribble closer first.'},
   {k:"Today's Bay",text:true,t:'That\'s the idea. Every day brings three puzzles: Warm-up, Tricky and Hard. Each one has three stars: score it, score at par, and score in under 30 seconds. The clock starts when you reveal each board.'},
-  {k:'The league',text:true,last:true,t:'Your stars set your hand for today\'s league match: 3★ guarantees a Rare card, 5★ an Epic, 7★ a Legendary. Car Park FC starts in the Car Park League. Finish in the top two to go up, all the way to the Premier Bay. One league match a day; friendlies any time.'}
+  {k:'The league',text:true,last:true,t:'Your stars set your hand for today\'s league match: 3★ guarantees a Rare card, 5★ an Epic, 7★ a Legendary. Car Park FC starts in League Two against real clubs. Finish in the top two to go up, all the way to the Premier League. One league match a day; friendlies any time.'}
 ];
 const seenTut=()=>{try{return localStorage.getItem('bay-tut')==='done'}catch{return false}};
 function renderCoach(){
@@ -927,7 +927,7 @@ function fullTime(m){
   const rec=store.get('cpfc-record',{W:0,D:0,L:0});rec[res]++;store.set('cpfc-record',rec);
   logIt(m,`Full time. ${a}–${b}.`);
   let extra=` Record W${rec.W} D${rec.D} L${rec.L}.`;
-  if(m===M&&m.mode==='league'&&!m.recorded&&m.season===CS.season&&m.md===CS.md){m.recorded=true;leagueResult(a,b);const pos=standings().findIndex(x=>x.id==='cpfc')+1;extra=CS.over?` Season over: ${ordinal(CS.over.pos)} place.`:` You're ${ordinal(pos)} in the ${DIVS[CS.div].name}.`}
+  if(m===M&&m.mode==='league'&&!m.recorded&&m.season===CS.season&&m.md===CS.md){m.recorded=true;leagueResult(a,b);const pos=standings().findIndex(x=>x.id==='cpfc')+1;extra=CS.over?` Season over: ${ordinal(CS.over.pos)} place.`:` You're ${ordinal(pos)} in ${DIVS[CS.div].the}.`}
   mmsg(`Full time: ${a}–${b}. ${res==='W'?'Car Park FC win.':res==='L'?`${m.opp?.name||'Rovers'} win this one.`:'Honours even.'}${extra}`,res==='W'?'good':res==='L'?'bad':'');
   mui();
 }
@@ -1003,19 +1003,19 @@ function renderColl(){
 }
 $('#hand').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;playCard(+b.dataset.i)});
 
-/* ---------- the Concrete League ---------- */
-const DIVS=[{name:'Car Park League',lo:.44,hi:.58},{name:'District League',lo:.5,hi:.63},{name:'City League',lo:.55,hi:.68},{name:'Premier Bay',lo:.6,hi:.73}];
+/* ---------- the league: real clubs, 8 per division ---------- */
+const DIVS=[{name:'League Two',the:'League Two'},{name:'League One',the:'League One'},{name:'Championship',the:'the Championship'},{name:'Premier League',the:'the Premier League'}];
+// [name, abbr, shirt colour, style, rating]. Club line-ups as of the 2025-26 season.
 const CLUBS=[
- [['Gravel Rovers','GRV'],['Kerbside Athletic','KRB'],['Bin Lane United','BIN'],['Cone Town','CON'],['Puddle Park','PUD'],['Trolley Wanderers','TRO'],['Bollard Boys','BOL']],
- [['Ring Road Rangers','RRR'],['Speedbump City','SPB'],['Pylon Park','PYL'],['Multi-Storey FC','MSF'],['Tarmac Town','TAR'],['Lamp Post Lions','LPL'],['Underpass Albion','UPA']],
- [['Concrete Kings','CKG'],['Junction Nine','JN9'],['Hi-Vis Heroes','HVH'],['Overpass United','OVP'],['Gridlock FC','GRD'],['Night Bus Athletic','NBS'],['Car Wash Wanderers','CWW']],
- [['Rooftop Royals','ROO'],['Valet Vipers','VAL'],['Pay and Display','PAD'],['Level Five Lynx','LFL'],['Barrier Arms','BAR'],['Neon Nights','NEO'],['Ticket Machine Titans','TMT']]];
+ [['Swindon Town','SWI','#d71920','direct',.56],['Gillingham','GIL','#2a5db0','bus',.48],['MK Dons','MKD','#f1eee4','balanced',.55],['Notts County','NCO','#b8b8b8','press',.53],['Chesterfield','CHF','#3a6fd0','balanced',.51],['Walsall','WAL','#e2231a','direct',.46],['Grimsby Town','GRI','#f1eee4','bus',.44]],
+ [['Bolton Wanderers','BOL','#f1eee4','balanced',.63],['Huddersfield Town','HUD','#2f7fd0','press',.6],['Luton Town','LUT','#f78f1e','direct',.58],['Cardiff City','CAR','#1f78c8','bus',.56],['Wigan Athletic','WIG','#4a7fd6','balanced',.53],['Reading','REA','#3d6ccc','press',.52],['Plymouth Argyle','PLY','#0f8a5f','direct',.5]],
+ [['Leicester City','LEI','#2a5fd0','balanced',.68],['Southampton','SOU','#d71920','press',.66],['Ipswich Town','IPS','#3a64c3','balanced',.64],['Coventry City','COV','#59cbe8','press',.61],['Middlesbrough','MID','#e11b22','direct',.59],['West Bromwich Albion','WBA','#5a7ec0','bus',.57],['Sheffield United','SHU','#ee2737','direct',.55]],
+ [['Manchester City','MCI','#6cabdd','balanced',.73],['Liverpool','LIV','#c8102e','press',.72],['Arsenal','ARS','#ef0107','press',.71],['Chelsea','CHE','#2f63c8','balanced',.68],['Newcastle United','NEW','#f1eee4','direct',.66],['Aston Villa','AVL','#a3195b','balanced',.63],['Manchester United','MUN','#da291c','direct',.61]]];
 const STYLES=['press','direct','bus','balanced'];
 const STYLE_TXT={press:'Presses high',direct:'Plays long balls',bus:'Parks the bus',balanced:'Balanced'};
-const COLS=['#3fa7ff','#e84a5f','#2ec4b6','#f77f00','#f1eee4','#ff8fab','#8d99ae'];
 const OPP_NAMES=['Dex','Ola','Finn','Bea','Raf','Ivy','Kit','Zed','Noor','Tam','Lou','Sol','Ana','Bo','Cal','Eli','Jo','Max','Pip','Ren'];
 const CPFC={id:'cpfc',name:'Car Park FC',abbr:'CPFC',col:'#ffd23f',r:.64};
-function clubOf(d,i){const D2=DIVS[d],[name,abbr]=CLUBS[d][i];return{id:`d${d}c${i}`,name,abbr,col:COLS[i],style:STYLES[(i+d)%4],r:+(D2.lo+(D2.hi-D2.lo)*((i*3)%7)/6).toFixed(3)}}
+function clubOf(d,i){const[name,abbr,col,style,r]=CLUBS[d][i];return{id:`d${d}c${i}`,name,abbr,col,style,r}}
 function clubById(id){if(id==='cpfc')return CPFC;const m=/^d(\d)c(\d)$/.exec(id||'');return m?clubOf(+m[1],+m[2]):CPFC}
 function oppSquad(c){
   const r=rng(hash(c.id)),v=x=>+clamp(x,.25,.97).toFixed(3);
@@ -1075,19 +1075,19 @@ function renderLeague(){
   $('#lg-divs').innerHTML=DIVS.map((d,i)=>`<li class="${i===c.div?'on':i<c.div?'done':''}">${i+1}. ${d.name}</li>`).join('');
   $('#lg-div').textContent=DIVS[c.div].name;
   $('#lg-sub').textContent=c.md>=7?`Season ${c.season} is finished.`:`Season ${c.season} · Matchday ${c.md+1} of 7`;
-  $('#lg-key').textContent=(c.div<3?'Top two go up. ':'Finish top to win the Premier Bay. ')+(c.div>0?'Bottom two go down.':'Nobody goes down from here.');
+  $('#lg-key').textContent=(c.div<3?'Top two go up. ':'Finish top to win the Premier League. ')+(c.div>0?'Bottom two go down.':'Nobody goes down from here.');
   $('#lg-table').innerHTML='<tr><th>#</th><th>Club</th><th>P</th><th class="wdl">W</th><th class="wdl">D</th><th class="wdl">L</th><th>GD</th><th>Pts</th></tr>'+st.map((x,i)=>{const cl=clubById(x.id),zone=(c.div<3?i<2:i===0)?'up':(c.div>0&&i>=6)?'down':'';return `<tr class="${zone}${x.id==='cpfc'?' us':''}"><td>${i+1}</td><td><span class="dot" style="background:${cl.col}"></span>${esc(cl.name)}</td><td>${x.P}</td><td class="wdl">${x.W}</td><td class="wdl">${x.D}</td><td class="wdl">${x.L}</td><td>${x.GD>0?'+':''}${x.GD}</td><td><b>${x.Pts}</b></td></tr>`}).join('');
   const o=fixture(),n=totalStars(),t=tierFor(n);
-  $('#lg-fix').innerHTML=o?`<span class="label">Matchday ${c.md+1} of 7</span><div class="vs">Car Park FC <span style="color:var(--mute)">vs</span> <span style="color:${o.col}">${esc(o.name)}</span></div><span>${STYLE_TXT[o.style]} · strength ${'●'.repeat(clamp(Math.round((o.r-.45)*12),1,5))}${'○'.repeat(5-clamp(Math.round((o.r-.45)*12),1,5))}</span><span class="label">${t?`Today's stars: ${n}★. ${t.reward}`:'No puzzle stars yet today, so normal card odds. Solve Today\'s Bay first for a rarer hand.'}</span>`:'<span class="label">No fixtures left this season.</span>';
+  $('#lg-fix').innerHTML=o?`<span class="label">Matchday ${c.md+1} of 7</span><div class="vs">Car Park FC <span style="color:var(--mute)">vs</span> <span style="color:${o.col}">${esc(o.name)}</span></div><span>${STYLE_TXT[o.style]} · strength ${'●'.repeat(clamp(Math.round((o.r-.42)*15),1,5))}${'○'.repeat(5-clamp(Math.round((o.r-.42)*15),1,5))}</span><span class="label">${t?`Today's stars: ${n}★. ${t.reward}`:'No puzzle stars yet today, so normal card odds. Solve Today\'s Bay first for a rarer hand.'}</span>`:'<span class="label">No fixtures left this season.</span>';
   const play=$('#lg-play');play.classList.toggle('hide',!o);
   const lockedNow=leagueLocked();play.disabled=lockedNow;play.textContent=lockedNow?'Next matchday unlocks tomorrow':(M&&M.mode==='league'&&M.started&&!M.over?'Back to the match':'Play matchday');
   const end=$('#lg-end');end.classList.toggle('hide',!c.over);
   if(c.over){
-    const msg={champions:'Champions of the Premier Bay. Car Park FC are the best five in the city.',up:`Promoted to the ${DIVS[Math.min(3,c.div+1)].name}!`,down:`Relegated to the ${DIVS[Math.max(0,c.div-1)].name}. Back up next season.`,stay:`You stay in the ${DIVS[c.div].name} for another season.`}[c.over.out];
+    const msg={champions:'Premier League champions. A car park team on top of English football.',up:`Promoted to ${DIVS[Math.min(3,c.div+1)].the}!`,down:`Relegated to ${DIVS[Math.max(0,c.div-1)].the}. Back up next season.`,stay:`You stay in ${DIVS[c.div].the} for another season.`}[c.over.out];
     end.innerHTML=`<h3>Finished ${ordinal(c.over.pos)}</h3><p>${msg}</p>`+(c.choice?`<p class="label">Pick one training upgrade. It lasts for good.</p><div class="row">${c.choice.map(id=>`<button class="btn" data-up="${id}">${UPG.find(u=>u.id===id).txt}</button>`).join('')}</div>`:`<div class="row"><button class="btn go" id="lg-next">Start season ${c.season+1}</button></div>`);
   }
   $('#lg-results').innerHTML=c.results.length?c.results.map(r=>`<li><b>MD${r.md}</b>${r.gf>r.ga?'Won':r.gf<r.ga?'Lost':'Drew'} ${r.gf}–${r.ga} vs ${esc(clubById(r.opp).name)}</li>`).reverse().join(''):'<li>No league matches yet this season.</li>';
-  $('#lg-hist').innerHTML=c.history.length?c.history.map(h=>`<li><b>S${h.season}</b>${ordinal(h.pos)} in the ${DIVS[h.div].name}${h.out==='up'?', promoted':h.out==='down'?', relegated':h.out==='champions'?', champions':''}</li>`).join(''):'<li>Season 1 in progress.</li>';
+  $('#lg-hist').innerHTML=c.history.length?c.history.map(h=>`<li><b>S${h.season}</b>${ordinal(h.pos)} in ${DIVS[h.div].the}${h.out==='up'?', promoted':h.out==='down'?', relegated':h.out==='champions'?', champions':''}</li>`).join(''):'<li>Season 1 in progress.</li>';
 }
 $('#lg-end').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.up)takeUpgrade(b.dataset.up);else if(b.id==='lg-next')nextSeason()});
 function prepare(mode){
