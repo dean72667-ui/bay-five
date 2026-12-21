@@ -23,6 +23,10 @@ First-time visitors get a hands-on practice moment with no clock: pass, dribble,
 
 Sound effects are synthesized with the Web Audio API (no audio files): kicks, passes, whistles, goals, saves, and a chime per card rarity. The speaker button in the header mutes them; the choice is kept in `bay-sound`.
 
+## Test mode
+
+Open the site with `#dev` at the end of the address (for example `https://dean72667-ui.github.io/bay-five/#dev`). A test panel appears above the game: new random puzzles, any date's puzzle, replays, the solution, matches with any puzzle bonus, adding any card to your hand, 2× and 4× match speed, skip to 80', and replaying the tutorials. Everything in test mode is kept in memory only: it never writes your saved progress and never syncs to Firebase. "Exit test mode" returns to normal play.
+
 ## Accounts (optional)
 
 Guests play with progress saved in their browser only. "Sign in with Google" (Firebase Authentication) saves streak, daily results, card collection and match record to the player's account and merges them across devices. Signing out clears this browser's copy; "Delete account" removes the saved progress and the sign-in.

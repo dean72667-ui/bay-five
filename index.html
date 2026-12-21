@@ -119,6 +119,10 @@ nav .snd svg{width:22px;height:22px}
 .coach .head{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 .coach b{font-family:Bungee,Impact,sans-serif;font-weight:400;color:var(--paint);font-size:20px}
 .coach p{margin:0}
+main>.dev{border:2px dashed var(--cone);border-radius:12px;padding:12px 14px;margin-bottom:16px;display:grid;gap:10px}
+.dev h2{font-size:20px;color:var(--cone)}
+.dev .row{gap:8px}
+.dev select,.dev input{font:16px Barlow,system-ui,sans-serif;min-height:44px;border-radius:10px;border:2px solid var(--tar3);background:var(--tar2);color:var(--chalk);padding:0 10px}
 footer{padding-block:20px 32px;color:var(--mute);font-size:14px}
 .hide{display:none!important}
 .overlay{font-family:Bungee,Impact,sans-serif}
@@ -139,6 +143,21 @@ footer{padding-block:20px 32px;color:var(--mute);font-size:14px}
 </header>
 
 <main class="wrap">
+  <section class="dev hide" id="dev" aria-label="Test mode">
+    <div class="row" style="justify-content:space-between"><h2>Test mode</h2><span class="label">Nothing here is saved or synced. Your real progress is untouched.</span></div>
+    <div class="row"><span class="label">Puzzle</span>
+      <button class="btn" id="dv-rand">New random puzzle</button>
+      <button class="btn" id="dv-replay">Replay this puzzle</button>
+      <input type="date" id="dv-date" aria-label="Puzzle date"><button class="btn" id="dv-date-go">Load that day</button>
+      <button class="btn" id="dv-sol">Show solution</button></div>
+    <div class="row"><span class="label">Match</span>
+      <select id="dv-luck" aria-label="Puzzle bonus"><option value="">No puzzle bonus</option><option value="solved">Solved</option><option value="quick">Quick</option><option value="rapid">Rapid</option><option value="lightning">Lightning</option></select>
+      <button class="btn" id="dv-deal">New match with this bonus</button>
+      <select id="dv-card" aria-label="Card to add"></select><button class="btn" id="dv-add">Add card to hand</button>
+      <select id="dv-speed" aria-label="Match speed"><option value="1">Speed 1×</option><option value="2">Speed 2×</option><option value="4">Speed 4×</option></select>
+      <button class="btn" id="dv-skip">Skip to 80'</button></div>
+    <div class="row"><button class="btn" id="dv-tut">Replay tutorials</button><button class="btn go" id="dv-exit">Exit test mode</button></div>
+  </section>
   <div class="acct hide" id="acct">
     <p><span id="acct-t">Playing as a guest. Your progress lives in this browser only.</span><small id="acct-s">Sign in to keep your streak, cards and record on every device.</small></p>
     <button class="btn go" id="acct-in">Sign in with Google</button>
@@ -220,7 +239,9 @@ footer{padding-block:20px 32px;color:var(--mute);font-size:14px}
 const $=s=>document.querySelector(s);
 const NS='http://www.w3.org/2000/svg';
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}window.__baySync?.()}};
+const DEV=(()=>{try{if(location.hash==='#dev'){localStorage.setItem('bay-dev','1');try{history.replaceState(null,'','#puzzle')}catch{location.hash='puzzle'}}return localStorage.getItem('bay-dev')==='1'}catch{return false}})();
+const MEM={};
+const store={get(k,d){if(DEV&&k in MEM)return JSON.parse(MEM[k]);try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch{return d}},set(k,v){if(DEV){MEM[k]=JSON.stringify(v);return}try{localStorage.setItem(k,JSON.stringify(v))}catch{}window.__baySync?.()}};
 const SFX=(()=>{
   let ctx=null,on=true;try{on=localStorage.getItem('bay-sound')!=='off'}catch{}
   const ac=()=>{if(!on)return null;if(!ctx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;ctx=new C()}if(ctx.state==='suspended')ctx.resume();return ctx};
@@ -384,9 +405,10 @@ function generate(seed){
   return null;
 }
 
-const PZ=generate(hash('cpfc'+DAY));
+const DEVSEED=DEV?(()=>{try{return sessionStorage.getItem('bay-dev-seed')}catch{return null}})():null;
+const PZ=generate(hash('cpfc'+(DEVSEED||DAY)));
 const dayKey='cpfc-day-'+DAY;
-const D=store.get(dayKey,{tries:[],done:false,won:false,best:0});
+const D=DEV?{tries:[],done:false,won:false,best:0}:store.get(dayKey,{tries:[],done:false,won:false,best:0});
 let P={st:PZ.st,acts:[],codes:[],busy:false};
 let sel=null,hov=null;
 const MAXT=3,MAXTRY=3;
@@ -555,7 +577,7 @@ function cover(){
 }
 $('#pz-start').addEventListener('click',()=>{SFX.play('whistle',1);D.startAt=Date.now();store.set(dayKey,D);cover();draw(P.st);say('Clock\'s running. Read the defenders.','');clock();ui()});
 function ui(){
-  $('#pz-title').textContent=`Today's Bay #${NUM}`;
+  $('#pz-title').textContent=DEV?`Test puzzle${DEVSEED?' · '+DEVSEED:''}`:`Today's Bay #${NUM}`;
   const s=store.get('cpfc-stats',{streak:0});
   $('#pz-sub').textContent=`Score in three touches or fewer. Par ${PZ.par}. Streak ${s.streak||0}.`;
   pips($('#pz-touch'),MAXT,P.acts.length,'on');
@@ -943,13 +965,31 @@ function mdraw(){
 }
 function loop(now){
   if(!M.run){raf=0;return}
-  let dt=Math.min(.1,(now-last)/1000);last=now;
+  let dt=Math.min(.1,(now-last)/1000)*SPEED;last=now;
   while(dt>0){const s=Math.min(dt,1/60);tick(M,s);dt-=s;if(!M.run)break}
   mdraw();
   if(M.log.length!==loggedLen){loggedLen=M.log.length;$('#m-log').innerHTML=M.log.join('')}
   raf=M.run?requestAnimationFrame(loop):0;
 }
 let loggedLen=0;
+let SPEED=1;
+/* ---------- test mode (open the site with #dev) ---------- */
+if(DEV){
+  $('#dev').classList.remove('hide');
+  $('#dv-card').innerHTML=CARDS.map(c=>`<option value="${c.id}">${RAR[c.r].name}: ${c.name}</option>`).join('');
+  $('#dv-date').value=/^\d{4}-\d{2}-\d{2}$/.test(DEVSEED||'')?DEVSEED:DAY;
+  const seed=v=>{try{v?sessionStorage.setItem('bay-dev-seed',v):sessionStorage.removeItem('bay-dev-seed')}catch{}location.reload()};
+  $('#dv-rand').addEventListener('click',()=>seed('test-'+Math.random().toString(36).slice(2,8)));
+  $('#dv-replay').addEventListener('click',()=>location.reload());
+  $('#dv-date-go').addEventListener('click',()=>{const v=$('#dv-date').value;if(v)seed(v===DAY?'':v)});
+  $('#dv-sol').addEventListener('click',()=>{if(TUT)return;if(!D.startAt){D.startAt=Date.now();cover()}showSolution()});
+  $('#dv-deal').addEventListener('click',()=>{M.run=false;M=newMatch();M.manual=true;M.luck=$('#dv-luck').value||null;dealHand(M);buildNodes();mdraw();matchIntro();mui();SFX.play('deal',M.hand.map(h=>CARD[h.id].r));location.hash='match'});
+  $('#dv-add').addEventListener('click',()=>{if(M.over)return;M.hand.push({id:$('#dv-card').value,used:false});mui();SFX.play('card',CARD[$('#dv-card').value].r)});
+  $('#dv-speed').addEventListener('change',e=>{SPEED=+e.target.value});
+  $('#dv-skip').addEventListener('click',()=>{if(M.started&&!M.over&&M.t<80){M.t=80;mdraw()}});
+  $('#dv-tut').addEventListener('click',()=>{try{localStorage.removeItem('bay-tut');localStorage.removeItem('bay-tut-m')}catch{}location.hash='puzzle';location.reload()});
+  $('#dv-exit').addEventListener('click',()=>{try{localStorage.removeItem('bay-dev');sessionStorage.removeItem('bay-dev-seed')}catch{}location.hash='puzzle';location.reload()});
+}
 function mmsg(t,c){const m=$('#m-msg');m.textContent=t;m.className='msg'+(c?' '+c:'')}
 function mui(){
   const go=$('#m-go');
@@ -981,6 +1021,7 @@ function matchIntro(){
 
 /* ---------- views, persistence, boot ---------- */
 function route(){
+  if(location.hash==='#dev'&&!DEV){try{localStorage.setItem('bay-dev','1')}catch{}location.hash='puzzle';location.reload();return}
   const v=location.hash==='#match'?'match':'puzzle';
   $('#v-puzzle').classList.toggle('hide',v!=='puzzle');
   $('#v-match').classList.toggle('hide',v!=='match');
@@ -988,12 +1029,12 @@ function route(){
   $('#tab-match').toggleAttribute('aria-current',v==='match');if(v==='match')$('#tab-match').setAttribute('aria-current','page');
   if(v==='match'&&M&&!M.started&&!seenMatchTut())$('#m-cover').classList.remove('hide');
   if(v!=='match'&&M&&M.run){M.run=false;mmsg('Paused while you were away.','');mui()}
-  if(v==='match'&&M&&!M.started&&M.luck!==luckNow()){M.luck=luckNow();dealHand(M);matchIntro();mui()}
+  if(v==='match'&&M&&!M.started&&!M.manual&&M.luck!==luckNow()){M.luck=luckNow();dealHand(M);matchIntro();mui()}
 }
 addEventListener('hashchange',route);
 
 function start(data){
-  if(data&&data.pz&&data.day===DAY&&!D.done){P={...data.pz,busy:false}}
+  if(!DEV&&data&&data.pz&&data.day===DAY&&!D.done){P={...data.pz,busy:false}}
   if(data&&data.M&&data.M.hand){M=data.M;M.run=false}else M=newMatch();
   buildNodes();mdraw();mui();
   if(M.started&&!M.over)mmsg('Paused. Press resume to carry on.','');else if(!M.started)matchIntro();
@@ -1013,7 +1054,7 @@ window.__bayRefresh=()=>{
   if(nd){for(const k of Object.keys(D))delete D[k];Object.assign(D,nd)}
   ladderKey='';cover();if(!TUT&&(D.startAt||D.done))draw(P.st);ui();
   if(D.done&&!P.busy&&!TUT)say(D.won?`Solved today in ${D.best} touches, ${fmt(D.time)}: ${tierOf(D.time,D.best===PZ.par).name}. New puzzle tomorrow.`:'No tries left today. New puzzle tomorrow.',D.won?'good':'bad');
-  if(M&&!M.started&&M.luck!==luckNow()){M.luck=luckNow();dealHand(M);matchIntro()}
+  if(M&&!M.started&&!M.manual&&M.luck!==luckNow()){M.luck=luckNow();dealHand(M);matchIntro()}
   if(M)mui();
 };
 window.__cpfc={get P(){return P},PZ,act,generate,hash,deal:dealHand,CARD,get M(){return M},tick,play};
@@ -1111,7 +1152,8 @@ $('#acct-del').addEventListener('click',async e=>{
     LS.clear();location.reload();
   }catch(err){console.warn(err);b.disabled=false;b.classList.remove('armed');b.textContent='Delete account';note(friendly(err)?.replace('Sign-in did not work.','Deletion did not finish.')||'Deletion cancelled. Nothing was deleted.')}
 });
-try{
+const DEVMODE=(()=>{try{return localStorage.getItem('bay-dev')==='1'}catch{return false}})();
+if(!DEVMODE)try{
   const [app,auth,fs]=await Promise.all([import(B+'firebase-app.js'),import(B+'firebase-auth.js'),import(B+'firebase-firestore-lite.js')]);
   const a=app.initializeApp(cfg);
   fb={auth,fs,A:auth.getAuth(a),db:fs.getFirestore(a)};
