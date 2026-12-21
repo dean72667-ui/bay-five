@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bay Five</title>
-<meta name="claude:search" content="Bay Five is a street football game set in a car park. Today's Bay is a daily time-attack puzzle: reveal one frozen attacking moment and score in three touches or fewer, and the faster you solve it the rarer the cards you get. In Ninety you manage the five-a-side Car Park FC through a 90-second match using a hand of five tactic cards in Common, Rare, Epic and Legendary rarities, and collect them all. A hands-on tutorial teaches passing, dribbling and shooting, with synthesized sound effects. Chalk pitch on dark asphalt with yellow paint, like a football puzzle crossed with a card-based mini manager game.">
+<meta name="claude:search" content="Bay Five is a street football game set in a car park. Every day brings three football puzzles, Warm-up, Tricky and Hard: score in three touches or fewer by passing, dribbling and shooting, earning up to three stars each for scoring, scoring at par and scoring in under 30 seconds. Stars decide how rare your hand of tactic cards is for that day's league match, where you manage Car Park FC up a four-division five-a-side league to the Premier Bay. Includes a tutorial, card collection and sound effects. Chalk pitch on dark asphalt with yellow paint, like a daily puzzle crossed with a football manager career mode.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
@@ -123,6 +123,39 @@ main>.dev{border:2px dashed var(--cone);border-radius:12px;padding:12px 14px;mar
 .dev h2{font-size:20px;color:var(--cone)}
 .dev .row{gap:8px}
 .dev select,.dev input{font:16px Barlow,system-ui,sans-serif;min-height:44px;border-radius:10px;border:2px solid var(--tar3);background:var(--tar2);color:var(--chalk);padding:0 10px}
+header p{flex:1 1 220px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{padding:6px 12px;border-radius:999px;background:var(--tar2);font-size:14px;font-weight:600;color:var(--mute)}
+.chip b{color:var(--paint);font-weight:400;letter-spacing:1px}
+.chip.on{background:var(--paint);color:#1b1b1b}.chip.on b{color:#1b1b1b}
+.chip.done{color:var(--chalk)}
+.stars{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.stars li{display:flex;gap:8px;align-items:center;color:var(--mute)}
+.stars li b{font-size:22px;width:1.1em;line-height:1;color:var(--mute);font-weight:400}
+.stars li.got{color:var(--chalk)}.stars li.got b{color:var(--paint)}
+.stars li.lost{text-decoration:line-through;opacity:.5}
+.ladder.st li{grid-template-columns:3.2em minmax(0,1fr)}
+.ladder.st li span:last-child{grid-column:auto}
+.lgtable h2{font-size:clamp(26px,4vw,38px);margin-bottom:4px}
+.divs{display:flex;gap:6px;list-style:none;margin:0 0 14px;padding:0;flex-wrap:wrap}
+.divs li{flex:1 1 0;min-width:120px;padding:8px 10px;border-radius:8px;background:var(--tar2);font-size:14px;font-weight:600;color:var(--mute)}
+.divs li.on{background:var(--paint);color:#1b1b1b}
+.divs li.done{color:var(--chalk)}
+.tbl{width:100%;border-collapse:collapse;font-size:15px;background:var(--tar2);border-radius:12px;overflow:hidden;margin-top:12px}
+.tbl th,.tbl td{padding:10px 8px;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tbl th{font-size:13px;color:var(--mute);font-weight:600}
+.tbl td:nth-child(2),.tbl th:nth-child(2){text-align:left;white-space:normal}
+.tbl tr+tr td{border-top:1px solid var(--tar3)}
+.tbl tr.us td{background:#ffd23f26;font-weight:700}
+.tbl tr.up td:first-child{box-shadow:inset 4px 0 var(--paint)}
+.tbl tr.down td:first-child{box-shadow:inset 4px 0 var(--cone)}
+.tbl .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:middle;border:1px solid #0006}
+@media(max-width:600px){.tbl .wdl{display:none}}
+.fixture{background:#111214;border-radius:12px;padding:14px;display:grid;gap:6px}
+.fixture .vs{font-family:Bungee,Impact,sans-serif;font-size:clamp(20px,3vw,28px);line-height:1.1}
+.endcard{border:2px solid var(--paint);border-radius:12px;padding:14px;display:grid;gap:10px}
+.endcard h3{font-size:24px;color:var(--paint)}
+.endcard .row .btn{flex:1 1 200px;text-align:left;min-height:52px}
 footer{padding-block:20px 32px;color:var(--mute);font-size:14px}
 .hide{display:none!important}
 .overlay{font-family:Bungee,Impact,sans-serif}
@@ -133,10 +166,10 @@ footer{padding-block:20px 32px;color:var(--mute);font-size:14px}
 <header>
   <div class="wrap">
     <div class="logo"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="9" fill="#1b1b1b"/><path d="M10 42V8h28v34" fill="none" stroke="#ffd23f" stroke-width="4"/><text x="23" y="35" text-anchor="middle" font-family="Bungee,Impact,sans-serif" font-size="25" fill="#ffd23f">5</text><circle cx="33" cy="37" r="4" fill="#fff" stroke="#1b1b1b" stroke-width="1.5"/></svg><h1>Bay Five</h1></div>
-    <p>One car park. One puzzle a day. Five cards to win it.</p>
+    <p>One car park. Three puzzles a day. Five cards to win the league.</p>
     <nav aria-label="Modes">
       <a href="#puzzle" id="tab-puzzle">Today's Bay</a>
-      <a href="#match" id="tab-match">Ninety</a>
+      <a href="#league" id="tab-league">League</a>
       <button class="snd" id="snd" aria-pressed="true" aria-label="Sound on"></button>
     </nav>
   </div>
@@ -147,19 +180,19 @@ footer{padding-block:20px 32px;color:var(--mute);font-size:14px}
     <div class="row" style="justify-content:space-between"><h2>Test mode</h2><span class="label">Nothing here is saved or synced. Your real progress is untouched.</span></div>
     <div class="row"><span class="label">Puzzle</span>
       <button class="btn" id="dv-rand">New random puzzle</button>
-      <button class="btn" id="dv-replay">Replay this puzzle</button>
+      <button class="btn" id="dv-replay">Restart all three</button>
       <input type="date" id="dv-date" aria-label="Puzzle date"><button class="btn" id="dv-date-go">Load that day</button>
       <button class="btn" id="dv-sol">Show solution</button></div>
     <div class="row"><span class="label">Match</span>
-      <select id="dv-luck" aria-label="Puzzle bonus"><option value="">No puzzle bonus</option><option value="solved">Solved</option><option value="quick">Quick</option><option value="rapid">Rapid</option><option value="lightning">Lightning</option></select>
-      <button class="btn" id="dv-deal">New match with this bonus</button>
+      <select id="dv-luck" aria-label="Puzzle bonus"><option value="">No stars</option><option value="solved">1★+</option><option value="quick">3★+</option><option value="rapid">5★+</option><option value="lightning">7★+</option></select>
+      <button class="btn" id="dv-deal">Friendly with this bonus</button><button class="btn" id="dv-season">Sim rest of season</button>
       <select id="dv-card" aria-label="Card to add"></select><button class="btn" id="dv-add">Add card to hand</button>
       <select id="dv-speed" aria-label="Match speed"><option value="1">Speed 1×</option><option value="2">Speed 2×</option><option value="4">Speed 4×</option></select>
       <button class="btn" id="dv-skip">Skip to 80'</button></div>
     <div class="row"><button class="btn" id="dv-tut">Replay tutorials</button><button class="btn go" id="dv-exit">Exit test mode</button></div>
   </section>
   <div class="acct hide" id="acct">
-    <p><span id="acct-t">Playing as a guest. Your progress lives in this browser only.</span><small id="acct-s">Sign in to keep your streak, cards and record on every device.</small></p>
+    <p><span id="acct-t">Playing as a guest. Your progress lives in this browser only.</span><small id="acct-s">Sign in to keep your streak, cards and league career on every device.</small></p>
     <button class="btn go" id="acct-in">Sign in with Google</button>
     <button class="btn hide" id="acct-out">Sign out</button>
     <button class="btn warn hide" id="acct-del">Delete account</button>
@@ -172,37 +205,59 @@ footer{padding-block:20px 32px;color:var(--mute);font-size:14px}
       <div class="row"><button class="btn go hide" id="coach-next">Next</button><button class="btn" id="coach-skip">Skip tutorial</button></div>
     </div>
     <div class="board"><svg id="pz" viewBox="0 0 600 480" role="img" aria-label="Puzzle pitch"></svg>
-      <div class="cover hide" id="pz-cover"><h3 id="pz-cover-t">Today's Bay</h3><p>Time attack. The clock starts the moment you reveal the board and keeps running across all three tries. Solve it faster for rarer cards in today's match.</p><div class="row" style="justify-content:center"><button class="btn go" id="pz-start">Reveal and start the clock</button><button class="btn" id="pz-tut2">How to play (no clock)</button></div></div></div>
+      <div class="cover hide" id="pz-cover"><h3 id="pz-cover-t">Today's Bay</h3><p id="pz-cover-p"></p><div class="row" style="justify-content:center"><button class="btn go" id="pz-start">Reveal and start the clock</button><button class="btn" id="pz-tut2">How to play (no clock)</button></div></div></div>
  </div>
     <div class="panel">
+      <div class="chips" id="pz-stages"></div>
       <h2 id="pz-title">Daily puzzle</h2>
       <p id="pz-sub" class="sub"></p>
+      <ul class="stars" id="pz-stars"></ul>
       <div class="timer"><span class="label">Time</span><span class="sb" id="pz-clock">0:00.0</span></div>
       <div class="row"><span class="label">Touches</span><span class="pips" id="pz-touch"></span><span class="label">Tries left</span><span class="pips" id="pz-tries"></span></div>
       <div id="pz-msg" class="msg" aria-live="polite"></div>
       <div class="row">
         <button class="btn" id="pz-reset">Start this try again</button>
-        <button class="btn go hide" id="pz-share">Copy result</button>
+        <button class="btn go hide" id="pz-next">Next puzzle</button>
+        <button class="btn hide" id="pz-share">Copy result</button>
         <button class="btn" id="pz-tut">How to play</button>
       </div>
       <ul class="how">
         <li><b>Pass</b>Tap a teammate.</li>
         <li><b>Dribble</b>Tap open space inside the dashed circle.</li>
         <li><b>Shoot</b>Tap the goal where you want to aim.</li>
-        <li><b>Read it</b>The orange ring presses the ball. Dashed lines show who marks whom. Ghosts show where defenders go next.</li>
+        <li><b>Read it</b>Orange rings press the ball. Dashed lines show who marks whom. Faded figures show where defenders go next, except on Hard.</li>
       </ul>
-      <div><div class="label">Solve faster, draw rarer</div><ul class="ladder" id="pz-ladder"></ul></div>
+      <div><div class="label" id="pz-total">Today's stars</div><ul class="ladder st" id="pz-ladder"></ul></div>
     </div>
   </section>
 
-  <section id="v-match" class="game hide" aria-label="Ninety match">
-    <div class="board"><svg id="mt" viewBox="-4 -4 113 76" role="img" aria-label="Match pitch"></svg>
-      <div class="cover hide" id="m-cover"><h3>How Ninety works</h3><p>A 90-second five-a-side match. Each second is a minute.</p><p>Before kick-off, set your shape and passing for free. Once the whistle goes, your only calls are the five cards in your hand, one use each. Rarer cards are stronger: Common, Rare, Epic, then Legendary.</p><p>Watch Mo: he's the fastest kid out there, but he fades after 60 seconds.</p><button class="btn go" id="m-cover-ok">Got it</button></div></div>
+  <section id="v-league" class="game hide" aria-label="League">
+    <div class="lgtable">
+      <ol class="divs" id="lg-divs"></ol>
+      <h2 id="lg-div">League</h2>
+      <p class="sub" id="lg-sub"></p>
+      <div class="scroll"><table class="tbl" id="lg-table"></table></div>
+      <p class="label" id="lg-key" style="margin-top:8px"></p>
+    </div>
     <div class="panel">
-      <div class="sbar"><span class="sb"><span class="us">CPFC</span> <span id="m-score">0 – 0</span> <span class="them">Rovers</span></span><span class="sb" id="m-time">0'</span></div>
+      <div class="endcard hide" id="lg-end"></div>
+      <div class="fixture" id="lg-fix"></div>
+      <div class="row"><button class="btn go" id="lg-play">Play matchday</button><button class="btn" id="lg-friendly">Play a friendly</button></div>
+      <p class="sub">One league match a day, with the hand your puzzle stars earned. Friendlies are unlimited, use normal card odds, and don't count.</p>
+      <div><div class="label">This season</div><ul class="log" id="lg-results"></ul></div>
+      <div><div class="label">Career</div><ul class="log" id="lg-hist"></ul></div>
+    </div>
+  </section>
+
+  <section id="v-match" class="game hide" aria-label="Match">
+    <div class="board"><svg id="mt" viewBox="-4 -4 113 76" role="img" aria-label="Match pitch"></svg>
+      <div class="cover hide" id="m-cover"><h3>How matches work</h3><p>A 90-second five-a-side match. Each second is a minute.</p><p>Before kick-off, set your shape and passing for free. Once the whistle goes, your only calls are the five cards in your hand, one use each. Rarer cards are stronger: Common, Rare, Epic, then Legendary.</p><p>Watch Mo: he's the fastest kid out there, but he fades after 60 seconds. League matches are one a day; friendlies are unlimited.</p><button class="btn go" id="m-cover-ok">Got it</button></div></div>
+    <div class="panel">
+      <div class="label" id="m-ctx"></div>
+      <div class="sbar"><span class="sb"><span class="us">CPFC</span> <span id="m-score">0 – 0</span> <span class="them" id="m-them">OPP</span></span><span class="sb" id="m-time">0'</span></div>
       <div class="clock"><i id="m-clock"></i></div>
       <div id="m-msg" class="msg" aria-live="polite"></div>
-      <div class="row"><button class="btn go" id="m-go">Kick off</button><button class="btn" id="m-how">How it works</button><span class="label" id="m-fx"></span></div>
+      <div class="row"><button class="btn go" id="m-go">Kick off</button><button class="btn" id="m-how">How it works</button><button class="btn" id="m-back">League table</button><span class="label" id="m-fx"></span></div>
       <div class="calls">
         <div><div class="label">Shape (free before kick-off)</div><div class="seg" id="c-ment">
           <button data-v="1">Press high</button><button data-v="0">Balanced</button><button data-v="-1">Sit deep</button></div></div>
@@ -210,7 +265,7 @@ footer{padding-block:20px 32px;color:var(--mute);font-size:14px}
           <button data-v="short">Keep it short</button><button data-v="direct">Go direct</button></div></div>
       </div>
       <div><div class="label">Your hand: five cards, one use each</div><div class="hand" id="hand"></div><div class="tiers" id="m-odds"></div></div>
-      <p class="sub" id="m-note">Set shape and passing for free, then kick off. Once the whistle goes, your cards are your only calls. Solve the daily puzzle for a luckier hand. Each second is a minute.</p>
+      <p class="sub" id="m-note">Set shape and passing for free, then kick off. Once the whistle goes, your cards are your only calls. In league matches, today's puzzle stars decide how rare your hand is. Each second is a minute.</p>
       <ul class="log" id="m-log"></ul>
     </div>
   </section>
@@ -219,7 +274,7 @@ footer{padding-block:20px 32px;color:var(--mute);font-size:14px}
 <section class="squad">
   <div class="wrap">
     <h2>Car Park FC</h2>
-    <p class="sub">Every kid has one trait, and it counts in both modes. Recruiting new players arrives in the next version.</p>
+    <p class="sub">Every kid has one trait, and it counts in puzzles and matches. Each promotion earns a training upgrade for one of them.</p>
     <div class="cards" id="cards"></div>
   </div>
 </section>
@@ -296,7 +351,7 @@ const LOOK=Object.fromEntries([...SQUAD,BENCH].map(p=>[p.id,p]));
 function kid(p,size=56){
   return `<svg viewBox="-20 -20 40 40" width="${size}" height="${size}" aria-hidden="true"><ellipse cx="2" cy="4" rx="16" ry="14" fill="#0004"/><circle r="15" fill="${p.id==='sam'?'#ff5a2e':'#ffd23f'}" stroke="#1b1b1b" stroke-width="2"/><circle cy="-2" r="8" fill="${p.skin}"/><path d="M-8 -3a8 8 0 0 1 16 0q-8-5-16 0z" fill="${p.hair}"/><text y="13" text-anchor="middle" font-size="9" font-weight="700" fill="#1b1b1b" font-family="Barlow">${p.n}</text></svg>`;
 }
-$('#cards').innerHTML=[...SQUAD,BENCH].map(p=>`<div class="card${p.id==='nell'?' bench':''}">${kid(p)}<h3>${p.name}</h3><span class="label">${p.role} · No. ${p.n}</span><span class="t">${p.trait}</span><span>${p.desc}</span></div>`).join('');
+
 
 /* ---------- daily puzzle ---------- */
 const TR={
@@ -380,18 +435,22 @@ function solve(st,depth){
   }
   return null;
 }
-function generate(seed){
-  const ids=['kai','mo','tiny','jules'];
+const LVL=[
+  {name:'Warm-up',defs:[2,3,5,6],press:1,min:2,tries:3,ghosts:true},
+  {name:'Tricky',defs:[2,3,4,5,6],press:1,min:3,tries:3,ghosts:true},
+  {name:'Hard',defs:[2,3,4,5,6],press:2,min:3,tries:2,ghosts:false}];
+function generate(seed,lv=0){
+  const L=LVL[lv],ids=['kai','mo','tiny','jules'];let fallback=null;
   for(let k=0;k<600;k++){
     const r=rng(seed+k*7919);
     const atk=[],def=[];
     for(const id of ids){let p,t=0;do{p={x:60+r()*480,y:170+r()*270};t++}while(t<60&&atk.some(a=>dist(a,p)<95));atk.push({id,...p})}
-    for(const n of[2,3,5,6]){let p,t=0;do{p={x:70+r()*460,y:70+r()*290};t++}while(t<80&&[...atk,...def].some(a=>dist(a,p)<58));def.push({n,...p})}
+    for(const n of L.defs){let p,t=0;do{p={x:70+r()*460,y:70+r()*290};t++}while(t<80&&[...atk,...def].some(a=>dist(a,p)<58));def.push({n,...p})}
     const ball=Math.floor(r()*4);
     const c=atk[ball];
-    let pi=0;def.forEach((d,i)=>{if(dist(d,c)<dist(def[pi],c))pi=i});
+    const pr=new Set(def.map((d,i)=>[dist(d,c),i]).sort((a,b)=>a[0]-b[0]).slice(0,L.press).map(x=>x[1]));
     def.forEach((d,i)=>{
-      if(i===pi){d.role='press';return}
+      if(pr.has(i)){d.role='press';return}
       d.role='mark';
       let best=null;for(const a of atk){if(a===c)continue;if(!best||dist(a,d)<dist(best,d))best=a}
       d.man=best.id;
@@ -399,19 +458,30 @@ function generate(seed){
     const st={atk,def,gk:{n:1,x:300,y:34},ball};
     if(def.some(d=>dist(d,c)<TR[c.id].tackleR+30))continue;
     if(solve(st,1))continue;
-    const s=solve(st,2)||solve(st,3);
-    if(s)return{st,par:s.length,sol:s};
+    if(L.min>=3){
+      const s2=solve(st,2);if(s2){if(!fallback)fallback={st,par:2,sol:s2,lvl:lv};continue}
+      const s3=solve(st,3);if(s3)return{st,par:3,sol:s3,lvl:lv};
+    }else{const s=solve(st,2)||solve(st,3);if(s)return{st,par:s.length,sol:s,lvl:lv}}
   }
-  return null;
+  return fallback||{...generate(seed+1,0),lvl:lv};
 }
 
 const DEVSEED=DEV?(()=>{try{return sessionStorage.getItem('bay-dev-seed')}catch{return null}})():null;
-const PZ=generate(hash('cpfc'+(DEVSEED||DAY)));
+const PZS=[0,1,2].map(lv=>generate(hash('cpfc'+(DEVSEED||DAY)+(lv?'|'+lv:'')),lv));
 const dayKey='cpfc-day-'+DAY;
-const D=DEV?{tries:[],done:false,won:false,best:0}:store.get(dayKey,{tries:[],done:false,won:false,best:0});
+const blankP=()=>({tries:[],done:false,won:false,best:0});
+function normDay(x){if(x&&x.puz)return{v:2,puz:[0,1,2].map(i=>x.puz[i]||blankP())};if(x&&x.tries)return{v:2,puz:[x,blankP(),blankP()]};return{v:2,puz:[blankP(),blankP(),blankP()]}}
+let DAYREC=DEV?normDay(null):normDay(store.get(dayKey,null));
+const stageNow=()=>{const i=DAYREC.puz.findIndex(d=>!d.done);return i<0?2:i};
+let STG=stageNow(),D=DAYREC.puz[STG],PZ=PZS[STG];
 let P={st:PZ.st,acts:[],codes:[],busy:false};
 let sel=null,hov=null;
-const MAXT=3,MAXTRY=3;
+const MAXT=3;let MAXTRY=LVL[STG].tries;
+function saveDay(){store.set(dayKey,DAYREC)}
+function setStage(i){STG=i;D=DAYREC.puz[i];PZ=PZS[i];MAXTRY=LVL[i].tries;P={st:PZ.st,acts:[],codes:[],busy:false};sel=null;hov=null;ladderKey=''}
+const starsOf=i=>{const d=DAYREC.puz[i],z=PZS[i];return d.won?1+(d.best===z.par?1:0)+(d.time<30000?1:0):0};
+const totalStars=()=>[0,1,2].reduce((a,i)=>a+starsOf(i),0);
+const allDone=()=>DAYREC.puz.every(d=>d.done);
 
 const svg=$('#pz');
 function pitchMarks(){
@@ -462,9 +532,10 @@ function draw(st,ball,preview){
   if(preview&&!preview.r.bad){
     const r=preview.r,from=c;
     const to=preview.to;
-    const ok=r.end!=='lost';
+    const ghosts=TUT||LVL[PZ.lvl].ghosts;
+    const ok=ghosts?r.end!=='lost':!(r.end==='lost'&&r.at);
     svg.append(el('line',{x1:from.x,y1:from.y,x2:to.x,y2:to.y,stroke:ok?'#ffd23f':'#ff5a2e','stroke-width':4,'stroke-linecap':'round','stroke-dasharray':preview.a.t==='drib'?'2 8':'none'}));
-    if(r.st&&r.st!==st)for(const d of r.st.def)svg.append(sprite(d.x,d.y,{fill:'#3fa7ff',n:d.n,alpha:.35}));
+    if(ghosts&&r.st&&r.st!==st)for(const d of r.st.def)svg.append(sprite(d.x,d.y,{fill:'#3fa7ff',n:d.n,alpha:.35}));
   }
   for(const d of st.def)svg.append(sprite(d.x,d.y,{fill:'#3fa7ff',n:d.n,skin:'#c68642',hair:'#1b1b1b',ring:d.role==='press'?'#ff5a2e':null}));
   svg.append(sprite(st.gk.x,st.gk.y,{fill:'#7ed957',n:1,skin:'#8d5524',hair:'#1b1b1b'}));
@@ -526,9 +597,9 @@ function finishTry(won,why){
   D.tries.push(codes);
   if(won){D.done=true;D.won=true;D.best=P.acts.length;D.time=(P.tClick||Date.now())-(D.startAt||P.tClick||Date.now());bumpStreak()}
   else if(D.tries.length>=MAXTRY){D.done=true;D.endAt=P.tClick||Date.now()}
-  store.set(dayKey,D);
-  if(won){const t=tierOf(D.time,D.best===PZ.par);say(`${why} ${fmt(D.time)}, ${P.acts.length===PZ.par?'at par':`par was ${PZ.par}`}. ${t.name}: ${t.reward}`,'good')}
-  else if(D.done)say(`${why} No tries left today. Here's a way through it.`,'bad');
+  saveDay();
+  if(won){const n=starsOf(STG);say(`${why} ${fmt(D.time)}. ${'★'.repeat(n)}${'☆'.repeat(3-n)} ${STG<2?'Next puzzle when you\'re ready.':'All three done. Your league hand is set.'}`,'good')}
+  else if(D.done)say(`${why} Out of tries on this one. Here's a way through it.`,'bad');
   else say(`${why} ${MAXTRY-D.tries.length} tr${MAXTRY-D.tries.length>1?'ies':'y'} left. Reset and go again.`,'bad');
   draw(P.st,won?{x:clamp(P.acts.at(-1).x,256,344),y:10}:null);
   if(D.done&&!won)showSolution();
@@ -547,42 +618,45 @@ function bumpStreak(){
 function say(t,cls){const m=$('#pz-msg');m.textContent=t;m.className='msg'+(cls?' '+cls:'')}
 function pips(node,total,used,mark){node.innerHTML=Array.from({length:total},(_,i)=>`<span class="pip ${i<used?mark:''}"></span>`).join('')}
 const TIERS=[
- {k:'lightning',name:'Lightning',max:20000,par:true,col:'#ffd23f',when:'under 20s, at par',reward:'Guaranteed Legendary card.',odds:{C:20,R:30,E:32,L:18},g:'L'},
- {k:'rapid',name:'Rapid',max:45000,col:'#ff5a2e',when:'under 45s',reward:'Guaranteed Epic card.',odds:{C:28,R:35,E:27,L:10},g:'E'},
- {k:'quick',name:'Quick',max:90000,col:'#3fa7ff',when:'under 90s',reward:'Guaranteed Rare card.',odds:{C:38,R:35,E:20,L:7},g:'R'},
- {k:'solved',name:'Solved',max:Infinity,col:'#c9c6bc',when:'any time',reward:'Better odds on every card.',odds:{C:45,R:33,E:16,L:6},g:null},
+ {k:'lightning',name:'7★',min:7,col:'#ffd23f',reward:'Guaranteed Legendary card.',odds:{C:20,R:30,E:32,L:18},g:'L'},
+ {k:'rapid',name:'5★',min:5,col:'#ff5a2e',reward:'Guaranteed Epic card.',odds:{C:28,R:35,E:27,L:10},g:'E'},
+ {k:'quick',name:'3★',min:3,col:'#3fa7ff',reward:'Guaranteed Rare card.',odds:{C:38,R:35,E:20,L:7},g:'R'},
+ {k:'solved',name:'1★',min:1,col:'#c9c6bc',reward:'Better odds on every card.',odds:{C:45,R:33,E:16,L:6},g:null},
 ];
-const NOBONUS={name:'No puzzle bonus',odds:{C:60,R:27,E:10,L:3},g:null};
-function tierOf(ms,par){if(ms==null)return TIERS[3];return TIERS.find(t=>ms<t.max&&(!t.par||par))}
+const NOBONUS={name:'No stars',odds:{C:60,R:27,E:10,L:3},g:null,reward:'Normal card odds.'};
+function tierFor(n){return TIERS.find(t=>n>=t.min)||null}
 function luckInfo(k){return TIERS.find(t=>t.k===k)||NOBONUS}
 const fmt=ms=>{ms=Math.max(0,ms|0);const m=Math.floor(ms/60000),sec=Math.floor(ms/1000)%60,t=Math.floor(ms/100)%10;return `${m}:${String(sec).padStart(2,'0')}.${t}`};
 const elapsed=()=>D.won?D.time:D.startAt?Date.now()-D.startAt:0;
 let ladderKey='';
 function ladder(){
-  const ms=elapsed(),cur=D.won?tierOf(D.time,D.best===PZ.par):null,next=TIERS.find(x=>ms<x.max);
-  const key=[D.won,D.done,cur?.k,next?.k,!!D.startAt].join();if(key===ladderKey)return;ladderKey=key;
-  $('#pz-ladder').innerHTML=TIERS.map(t=>{
-    let c='';
-    if(D.won)c=t===cur?'won':'gone';else if(D.done||ms>=t.max)c='gone';else if(D.startAt&&t===next)c='on';
-    return `<li class="${c}" style="--rc:${t.col}"><b>${t.name}</b><span>${t.when}</span><span>${t.reward}</span></li>`;
-  }).join('');
+  const n=totalStars(),cur=tierFor(n),ms=elapsed();
+  const key=[n,STG,D.won,D.done,!!D.startAt,ms<30000,!!TUT].join();if(key===ladderKey)return;ladderKey=key;
+  $('#pz-stages').innerHTML=LVL.map((L,i)=>{const d=DAYREC.puz[i],k=starsOf(i);const c=i===STG&&!allDone()?'on':d.done?'done':'';return `<span class="chip ${c}">${i+1}. ${L.name}${d.done?` <b>${'★'.repeat(k)}${'☆'.repeat(3-k)}</b>`:''}</span>`}).join('');
+  const won=D.won,lost=D.done&&!won;
+  const items=[['Score it',won?'got':lost?'lost':''],[`Score at par: ${PZ.par} touches`,won?(D.best===PZ.par?'got':'lost'):lost?'lost':''],['Score in under 30 seconds',won?(D.time<30000?'got':'lost'):(lost||(D.startAt&&ms>=30000))?'lost':'']];
+  $('#pz-stars').innerHTML=items.map(([t,c])=>`<li class="${c}"><b>${c==='got'?'★':'☆'}</b>${t}</li>`).join('');
+  $('#pz-total').textContent=`Today's stars: ${n} of 9. More stars, rarer league hand.`;
+  $('#pz-ladder').innerHTML=TIERS.map(t=>`<li class="${t===cur?'won':''}" style="--rc:${t.col}"><b>${t.name}</b><span>${t.reward}</span></li>`).join('');
 }
 function clock(){$('#pz-clock').textContent=fmt(D.done&&!D.won?(D.endAt||Date.now())-(D.startAt||Date.now()):elapsed());ladder()}
 setInterval(()=>{if(D.startAt&&!D.done)clock()},100);
 function cover(){
   const show=!TUT&&!D.startAt&&!D.done;
   $('#pz-cover').classList.toggle('hide',!show);
-  $('#pz-cover-t').textContent=`Today's Bay #${NUM}`;
+  $('#pz-cover-t').textContent=`Puzzle ${STG+1} of 3 · ${LVL[STG].name}`;
+  $('#pz-cover-p').textContent=STG===2?'The hard one: two defenders press, there are no faded figures showing where defenders go, and you get only two tries. The clock starts when you reveal it.':STG===1?'Five defenders and par 3. The clock starts the moment you reveal the board and keeps running across your tries.':'Time attack. The clock starts the moment you reveal the board and keeps running across your tries. Score in under 30 seconds for the third star.';
   if(show)svg.replaceChildren(base.cloneNode(true));
 }
-$('#pz-start').addEventListener('click',()=>{SFX.play('whistle',1);D.startAt=Date.now();store.set(dayKey,D);cover();draw(P.st);say('Clock\'s running. Read the defenders.','');clock();ui()});
+$('#pz-start').addEventListener('click',()=>{SFX.play('whistle',1);D.startAt=Date.now();saveDay();cover();draw(P.st);say('Clock\'s running. Read the defenders.','');clock();ui()});
 function ui(){
-  $('#pz-title').textContent=DEV?`Test puzzle${DEVSEED?' · '+DEVSEED:''}`:`Today's Bay #${NUM}`;
+  $('#pz-title').textContent=(DEV?`Test${DEVSEED?' '+DEVSEED:''}`:`Today's Bay #${NUM}`)+` · ${LVL[STG].name}`;
   const s=store.get('cpfc-stats',{streak:0});
-  $('#pz-sub').textContent=`Score in three touches or fewer. Par ${PZ.par}. Streak ${s.streak||0}.`;
+  $('#pz-sub').textContent=`Puzzle ${STG+1} of 3. Score in three touches or fewer, ${MAXTRY} tries.${PZ.lvl===2?' No faded figures on this one.':''} Streak ${s.streak||0}.`;
+  const nx=$('#pz-next');nx.classList.toggle('hide',!D.done||!!TUT);nx.textContent=STG<2?`Next: ${LVL[STG+1].name} →`:'Play today\'s league match →';
   pips($('#pz-touch'),MAXT,P.acts.length,'on');
   pips($('#pz-tries'),MAXTRY,D.tries.length,'x');
-  $('#pz-share').classList.toggle('hide',!D.done);
+  $('#pz-share').classList.toggle('hide',!DAYREC.puz[0].done||!!TUT);
   $('#pz-reset').disabled=D.done||!D.startAt||!!TUT;
   $('#pz-tut').disabled=!!TUT||!!(D.startAt&&!D.done);
   clock();
@@ -610,14 +684,14 @@ const TSTEPS=[
   {k:'Pass',hi:'kai',allow:['pass'],t:'Mo has the ball, and No. 2 in the orange ring is coming to press him. Tap Kai to pass. Before you tap, a yellow line means the lane is clear and a red one means a defender cuts it out.'},
   {k:'Dribble',hi:'ring',allow:['drib'],t:'The faded figures show where defenders move after your touch. Tap open space inside Kai\'s dashed circle to carry the ball towards goal. Keep clear of the orange ring or you\'ll be tackled.'},
   {k:'Shoot',hi:'goal',allow:['shot','drib'],t:'Tap inside the goal to shoot. Aim for a corner, away from the keeper in green. Too far out? Dribble closer first.'},
-  {k:"Today's Bay",text:true,t:'That\'s the whole idea. Every day there\'s a new moment: score in three touches or fewer, with three tries. The clock starts when you reveal the board, and the faster you solve it, the rarer the cards you get for today\'s match.'},
-  {k:'Ninety',text:true,last:true,t:'In Ninety you play a 90-second match. Your only calls are five cards, one use each, and rarer cards are stronger. Each kid has a trait in both modes: Kai threads tight passes, Mo carries the ball far, Tiny shoots from distance, Jules is hard to tackle.'}
+  {k:"Today's Bay",text:true,t:'That\'s the idea. Every day brings three puzzles: Warm-up, Tricky and Hard. Each one has three stars: score it, score at par, and score in under 30 seconds. The clock starts when you reveal each board.'},
+  {k:'The league',text:true,last:true,t:'Your stars set your hand for today\'s league match: 3★ guarantees a Rare card, 5★ an Epic, 7★ a Legendary. Car Park FC starts in the Car Park League. Finish in the top two to go up, all the way to the Premier Bay. One league match a day; friendlies any time.'}
 ];
 const seenTut=()=>{try{return localStorage.getItem('bay-tut')==='done'}catch{return false}};
 function renderCoach(){
   const s=TSTEPS[TUT.i];
   $('#coach-k').textContent=s.k;$('#coach-n').textContent=`Step ${TUT.i+1} of ${TSTEPS.length}`;$('#coach-t').textContent=s.t;
-  $('#coach-next').classList.toggle('hide',!s.text);$('#coach-next').textContent=s.last?'Start today\'s puzzle':'Next';
+  $('#coach-next').classList.toggle('hide',!s.text);$('#coach-next').textContent=s.last?'Start today\'s puzzles':'Next';
   $('#coach-skip').classList.toggle('hide',!!s.last);
 }
 function startTut(){
@@ -658,9 +732,16 @@ $('#coach-skip').addEventListener('click',()=>{if(TUT)endTut()});
 $('#pz-tut').addEventListener('click',startTut);
 $('#pz-tut2').addEventListener('click',startTut);
 $('#pz-reset').addEventListener('click',resetTry);
+$('#pz-next').addEventListener('click',()=>{
+  if(!D.done)return;
+  if(STG>=2){location.hash='league';return}
+  SFX.play('step');setStage(STG+1);cover();if(D.startAt||D.done)draw(P.st);
+  say(STG===2?'Last one. No faded figures, two tries. Read it carefully.':'Puzzle two. One more defender, and par is 3.','');ui();
+  $('#v-puzzle').scrollIntoView({block:'start',behavior:RM?'auto':'smooth'});
+});
 $('#pz-share').addEventListener('click',async()=>{
-  const lines=D.tries.map((t,i)=>`Try ${i+1}: ${t.join('')}`).join('\n');
-  const txt=`Bay Five #${NUM} · par ${PZ.par}\n${D.won?`⏱ ${fmt(D.time)} · ${tierOf(D.time,D.best===PZ.par).name} · scored in ${D.best}`:'Not today'}\n${lines}`;
+  const lines=LVL.map((L,i)=>{const d=DAYREC.puz[i],k=starsOf(i);return `${L.name} ${'★'.repeat(k)}${'☆'.repeat(3-k)}${d.won?' '+fmt(d.time):d.done?' ❌':' …'}`}).join('\n');
+  const txt=`Bay Five #${NUM} · ${totalStars()}★\n${lines}`;
   try{await navigator.clipboard.writeText(txt);say('Copied. Paste it to your group chat.','good')}catch{say(txt,'')}
 });
 
@@ -669,9 +750,11 @@ const W=105,H=68,GY1=30,GY2=38;
 const HOME0={sam:[2.5,34],kai:[28,34],jules:[46,16],mo:[46,52],tiny:[64,34]};
 const HOME1=[[102.5,34],[77,34],[59,52],[59,16],[41,34]];
 function mk(p,team,h){return{id:p.id,name:p.name,n:p.n,team,x:h[0],y:h[1],hx:h[0],hy:h[1],a:{...p.a},gk:!!p.gk,dc:0,stun:0,hold:0}}
-function newMatch(){
-  const P=[...SQUAD.map(p=>mk(p,0,HOME0[p.id])),...ROVERS.map((p,i)=>mk(p,1,HOME1[i]))];
-  const m={t:0,run:false,over:false,pause:0,score:[0,0],ball:{x:52.5,y:34,vx:0,vy:0,own:null,last:null,cool:0,shot:-1,gkTry:false},P,ment:[0,0],style:'short',fx:{},thunder:false,log:[],luck:luckNow(),hand:[],started:false,aiMoves:{}};
+function boosted(pl){const bo=CS.boosts[pl.id]||{};for(const k in bo)if(k in pl.a)pl.a[k]=+(pl.a[k]+bo[k]).toFixed(3);return pl}
+function newMatch(opts={}){
+  const mode=opts.mode||'friendly',opp=opts.opp||randomOpp();
+  const P=[...SQUAD.map(p=>boosted(mk(p,0,HOME0[p.id]))),...oppSquad(opp).map((p,i)=>mk(p,1,HOME1[i]))];
+  const m={t:0,run:false,over:false,pause:0,score:[0,0],ball:{x:52.5,y:34,vx:0,vy:0,own:null,last:null,cool:0,shot:-1,gkTry:false},P,ment:[0,opp.style==='press'?1:opp.style==='bus'?-1:0],style:'short',style1:opp.style==='direct'?'direct':'short',fx:{},thunder:false,log:[],luck:mode==='league'?luckNow():null,hand:[],started:false,aiMoves:{},opp,mode,md:mode==='league'?CS.md:null,season:CS.season,moFade:CS.boosts.mo?.fade||0};
   kickoff(m,0);
   dealHand(m);
   return m;
@@ -686,7 +769,7 @@ const R=Math.random;
 function spd(m,p){
   let s=(5.5+p.a.spd*6);
   if(!(p.team===0&&m.fx.wind>0)){
-    if(p.id==='mo'&&m.t>60)s*=.55;else s*=1-.12*m.t/90;
+    if(p.id==='mo'&&m.t>60+(m.moFade||0))s*=.55;else s*=1-.12*m.t/90;
     if(m.ment[p.team]===1)s*=1-.22*m.t/90;
   }
   if(p.team===1&&m.fx.golden>0)s*=.5;
@@ -698,7 +781,7 @@ function nearest(m,team,pt,excl){let b=null,bd=1e9;m.P.forEach(p=>{if(p.team!==t
 function logIt(m,t){m.log.unshift(`<li><b>${Math.min(90,Math.floor(m.t))}'</b>${t}</li>`)}
 function doPass(m,p,q){
   const b=m.ball,dir=p.team===0?1:-1;
-  const lead={x:q.x+dir*(m.style==='direct'&&p.team===0?3:1.2),y:q.y};
+  const lead={x:q.x+dir*((p.team===0?m.style:m.style1)==='direct'?3:1.2),y:q.y};
   const acc=Math.min(.99,p.a.pas+(p.team===0&&m.fx.onetwo>0?.25:0));
   const ang=Math.atan2(lead.y-p.y,lead.x-p.x)+(R()-.5)*2*(1-acc)*.32;
   const d=Math.hypot(lead.x-p.x,lead.y-p.y);
@@ -715,7 +798,7 @@ function doShot(m,p){
   if(m===M)SFX.play('kick');
 }
 function choosePass(m,p){
-  const dir=p.team===0?1:-1,style=p.team===0?m.style:'short';
+  const dir=p.team===0?1:-1,style=p.team===0?m.style:(m.style1||'short');
   let best=null,bs=-1e9;
   for(const q of m.P){
     if(q.team!==p.team||q===p||q.gk)continue;
@@ -730,8 +813,8 @@ function choosePass(m,p){
 function teamThink(m){
   // rivals react to the score
   const diff=m.score[1]-m.score[0];
-  if(m.t>45&&diff<0&&!m.aiMoves.press){m.aiMoves.press=1;m.ment[1]=1;logIt(m,'Rovers push everyone up.')}
-  if(m.t>62&&diff>0&&!m.aiMoves.deep){m.aiMoves.deep=1;m.ment[1]=-1;logIt(m,'Rovers sit deep to protect the lead.')}
+  if(m.t>45&&diff<0&&!m.aiMoves.press){m.aiMoves.press=1;m.ment[1]=1;logIt(m,`${m.opp?.name||'Rovers'} push everyone up.`)}
+  if(m.t>62&&diff>0&&!m.aiMoves.deep){m.aiMoves.deep=1;m.ment[1]=-1;logIt(m,`${m.opp?.name||'Rovers'} sit deep to protect the lead.`)}
 }
 function tick(m,dt){
   if(m.pause>0){m.pause-=dt;if(m.pause<=0&&m.pending!=null){kickoff(m,m.pending);m.pending=null}return}
@@ -834,8 +917,8 @@ function goal(m,team){
   if(m===M)SFX.play(team===0?'goal':'concede');
   m.score[team]++;
   const s=m.P[m.ball.last];
-  logIt(m,team===0?`GOAL! ${s&&s.team===0?s.name:'Car Park FC'}. ${m.score[0]}–${m.score[1]}`:`Rovers score${s&&s.team===1?` through ${s.name}`:''}. ${m.score[0]}–${m.score[1]}`);
-  mmsg(team===0?'Goal! Car Park FC.':'Rovers score.',team===0?'good':'bad');
+  logIt(m,team===0?`GOAL! ${s&&s.team===0?s.name:'Car Park FC'}. ${m.score[0]}–${m.score[1]}`:`${m.opp?.name||'Rovers'} score${s&&s.team===1?` through ${s.name}`:''}. ${m.score[0]}–${m.score[1]}`);
+  mmsg(team===0?'Goal! Car Park FC.':`${m.opp?.name||'Rovers'} score.`,team===0?'good':'bad');
   m.ball.vx=m.ball.vy=0;m.pause=1.6;m.pending=1-team;
 }
 function fullTime(m){
@@ -843,7 +926,9 @@ function fullTime(m){
   const [a,b]=m.score,res=a>b?'W':a<b?'L':'D';
   const rec=store.get('cpfc-record',{W:0,D:0,L:0});rec[res]++;store.set('cpfc-record',rec);
   logIt(m,`Full time. ${a}–${b}.`);
-  mmsg(`Full time: ${a}–${b}. ${res==='W'?'Car Park FC win.':res==='L'?'Rovers win this one.':'Honours even.'} Record W${rec.W} D${rec.D} L${rec.L}.`,res==='W'?'good':res==='L'?'bad':'');
+  let extra=` Record W${rec.W} D${rec.D} L${rec.L}.`;
+  if(m===M&&m.mode==='league'&&!m.recorded&&m.season===CS.season&&m.md===CS.md){m.recorded=true;leagueResult(a,b);const pos=standings().findIndex(x=>x.id==='cpfc')+1;extra=CS.over?` Season over: ${ordinal(CS.over.pos)} place.`:` You're ${ordinal(pos)} in the ${DIVS[CS.div].name}.`}
+  mmsg(`Full time: ${a}–${b}. ${res==='W'?'Car Park FC win.':res==='L'?`${m.opp?.name||'Rovers'} win this one.`:'Honours even.'}${extra}`,res==='W'?'good':res==='L'?'bad':'');
   mui();
 }
 
@@ -863,17 +948,17 @@ const CARDS=[
  {id:'onetwo',r:'E',name:'One-two',txt:'Passes land on the money and shots get sharper for 30 seconds.',fx:['onetwo',30]},
  {id:'arm',r:'E',name:'Armband',txt:'Every kid plays 10% better for 30 seconds.',fx:['arm',30],fn:m=>armBoost(m,.1)},
  {id:'thunder',r:'L',name:'Thunderbolt',txt:'Your next shot flies in. No keeper stops it.',fn:m=>{m.thunder=true}},
- {id:'golden',r:'L',name:'Golden minute',txt:'Rovers run at half speed for 15 seconds.',fx:['golden',15]},
+ {id:'golden',r:'L',name:'Golden minute',txt:'The other team runs at half speed for 15 seconds.',fx:['golden',15]},
 ];
 const CARD=Object.fromEntries(CARDS.map(c=>[c.id,c]));
 const FXNAME={sos:'Shoot on sight',wind:'Second wind',over:'Overload',wall:'Brick wall',onetwo:'One-two',arm:'Armband',golden:'Golden minute'};
-function luckNow(){return D.won?tierOf(D.time,D.best===PZ.par).k:null}
+function luckNow(){const t=tierFor(totalStars());return t?t.k:null}
 function bump(p,v){for(const k of['spd','pas','sht','tck','drb'])p.a[k]=+(p.a[k]+v).toFixed(3);if(p.gk)p.a.reach=+(p.a.reach+v).toFixed(3)}
 function armBoost(m,v){for(const p of m.P)if(p.team===0)bump(p,v)}
 function expire(m,k){if(k==='arm')armBoost(m,-.1);logIt(m,`${FXNAME[k]} wears off.`)}
 function subNell(m){
   const p=m.P.find(x=>x.id==='mo')||m.P.find(x=>x.id==='kai');if(!p)return;
-  const out=p.name;Object.assign(p,{id:'nell',name:'Nell',n:12,a:{...BENCH.a}});if(m.fx.arm>0)bump(p,.1);
+  const out=p.name;Object.assign(p,{id:'nell',name:'Nell',n:12,a:{...BENCH.a}});boosted(p);if(m.fx.arm>0)bump(p,.1);
   const c=nodes[m.P.indexOf(p)];if(c){c.children[2].setAttribute('fill',BENCH.skin);c.children[3].textContent='Nell'}
   logIt(m,`Nell on for ${out}.`);
 }
@@ -908,7 +993,7 @@ function renderHand(){
   const live=M.started&&!M.over,fresh=Date.now()-(M.dealt||0)<1500&&!RM;
   $('#hand').innerHTML=M.hand.map((h,i)=>cardHTML(CARD[h.id],(h.used?'used ':'')+(fresh?'deal':''),'button',`data-i="${i}" style="--rc:${RAR[CARD[h.id].r].col};animation-delay:${i*120}ms" ${!live||h.used?'disabled':''}`)).join('');
   const info=luckInfo(M.luck),w=info.odds;
-  $('#m-odds').innerHTML=['C','R','E','L'].map(k=>`<span style="--rc:${RAR[k].col}">${RAR[k].name} ${w[k]}%</span>`).join('')+(M.luck?`<span style="--rc:${info.col}">${info.name} bonus${info.g?': '+RAR[info.g].name+' guaranteed':''}</span>`:'');
+  $('#m-odds').innerHTML=['C','R','E','L'].map(k=>`<span style="--rc:${RAR[k].col}">${RAR[k].name} ${w[k]}%</span>`).join('')+(M.luck?`<span style="--rc:${info.col}">${info.name} bonus${info.g?': '+RAR[info.g].name+' guaranteed':''}</span>`:M.mode==='friendly'?'<span style="--rc:#8d99ae">Friendly: normal odds</span>':'');
 }
 function renderColl(){
   const col=store.get('cpfc-cards',{});
@@ -917,6 +1002,109 @@ function renderColl(){
   $('#coll').innerHTML=CARDS.map(c=>col[c.id]?cardHTML(c,'').replace('</div>',`<span class="label">Drawn ${col[c.id]}×</span></div>`):`<div class="card2 r${c.r} unk" style="--rc:${RAR[c.r].col}"><span class="rk">${RAR[c.r].name}</span><b>?</b><span>Not drawn yet.</span></div>`).join('');
 }
 $('#hand').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;playCard(+b.dataset.i)});
+
+/* ---------- the Concrete League ---------- */
+const DIVS=[{name:'Car Park League',lo:.44,hi:.58},{name:'District League',lo:.5,hi:.63},{name:'City League',lo:.55,hi:.68},{name:'Premier Bay',lo:.6,hi:.73}];
+const CLUBS=[
+ [['Gravel Rovers','GRV'],['Kerbside Athletic','KRB'],['Bin Lane United','BIN'],['Cone Town','CON'],['Puddle Park','PUD'],['Trolley Wanderers','TRO'],['Bollard Boys','BOL']],
+ [['Ring Road Rangers','RRR'],['Speedbump City','SPB'],['Pylon Park','PYL'],['Multi-Storey FC','MSF'],['Tarmac Town','TAR'],['Lamp Post Lions','LPL'],['Underpass Albion','UPA']],
+ [['Concrete Kings','CKG'],['Junction Nine','JN9'],['Hi-Vis Heroes','HVH'],['Overpass United','OVP'],['Gridlock FC','GRD'],['Night Bus Athletic','NBS'],['Car Wash Wanderers','CWW']],
+ [['Rooftop Royals','ROO'],['Valet Vipers','VAL'],['Pay and Display','PAD'],['Level Five Lynx','LFL'],['Barrier Arms','BAR'],['Neon Nights','NEO'],['Ticket Machine Titans','TMT']]];
+const STYLES=['press','direct','bus','balanced'];
+const STYLE_TXT={press:'Presses high',direct:'Plays long balls',bus:'Parks the bus',balanced:'Balanced'};
+const COLS=['#3fa7ff','#e84a5f','#2ec4b6','#f77f00','#f1eee4','#ff8fab','#8d99ae'];
+const OPP_NAMES=['Dex','Ola','Finn','Bea','Raf','Ivy','Kit','Zed','Noor','Tam','Lou','Sol','Ana','Bo','Cal','Eli','Jo','Max','Pip','Ren'];
+const CPFC={id:'cpfc',name:'Car Park FC',abbr:'CPFC',col:'#ffd23f',r:.64};
+function clubOf(d,i){const D2=DIVS[d],[name,abbr]=CLUBS[d][i];return{id:`d${d}c${i}`,name,abbr,col:COLS[i],style:STYLES[(i+d)%4],r:+(D2.lo+(D2.hi-D2.lo)*((i*3)%7)/6).toFixed(3)}}
+function clubById(id){if(id==='cpfc')return CPFC;const m=/^d(\d)c(\d)$/.exec(id||'');return m?clubOf(+m[1],+m[2]):CPFC}
+function oppSquad(c){
+  const r=rng(hash(c.id)),v=x=>+clamp(x,.25,.97).toFixed(3);
+  const adj={press:{tck:.08,spd:.04},direct:{pas:.05,sht:.06},bus:{tck:.1,sht:-.04},balanced:{}}[c.style]||{};
+  const out=[{id:c.id+'k',name:'Their keeper',n:1,gk:true,a:{spd:.4,pas:.5,sht:.2,tck:.5,drb:.3,reach:v(c.r+.05)}}];
+  [5,8,6,10].forEach(n=>{const a={};for(const k of['spd','pas','sht','tck','drb'])a[k]=v(c.r+(r()-.5)*.14+(adj[k]||0));out.push({id:c.id+'p'+n,name:OPP_NAMES[Math.floor(r()*OPP_NAMES.length)],n,a})});
+  return out;
+}
+const CKEY='cpfc-career';
+function newSeason(c){
+  const r=rng(hash(`season${c.season}div${c.div}`)),ids=[0,1,2,3,4,5,6].map(i=>`d${c.div}c${i}`);
+  for(let i=ids.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]]}
+  c.order=['cpfc',...ids];c.table={};for(const id of c.order)c.table[id]={P:0,W:0,D:0,L:0,GF:0,GA:0};
+  c.md=0;c.results=[];c.over=null;return c;
+}
+function loadCareer(){const c=store.get(CKEY,null);return c&&c.order?c:newSeason({v:1,div:0,season:1,last:'',boosts:{},history:[],choice:null})}
+let CS=loadCareer();
+function saveCareer(){store.set(CKEY,CS)}
+const ROUNDS=(()=>{const out=[];for(let r=0;r<7;r++){const a=[0,...[0,1,2,3,4,5,6].map(i=>1+((i+r)%7))],pr=[];for(let i=0;i<4;i++)pr.push([a[i],a[7-i]]);out.push(pr)}return out})();
+function fixture(c=CS){if(c.md>=7)return null;const p=ROUNDS[c.md].find(x=>x.includes(0));return clubById(c.order[p[0]===0?p[1]:p[0]])}
+function randomOpp(){return clubOf(CS.div,Math.floor(Math.random()*7))}
+const leagueLocked=()=>!DEV&&CS.last===DAY;
+const ordinal=n=>n+(['th','st','nd','rd'][(n%100-20)%10]||['th','st','nd','rd'][n%100]||'th');
+function poisson(l,r){let k=0,p=1;const L=Math.exp(-l);do{k++;p*=r()}while(p>L);return k-1}
+function simGame(a,b,r){const ra=clubById(a).r,rb=clubById(b).r;return[poisson(clamp(1.3+(ra-rb)*7,.3,3.2),r),poisson(clamp(1.3+(rb-ra)*7,.3,3.2),r)]}
+function rec(c,a,b,x,y){const A=c.table[a],B=c.table[b];A.P++;B.P++;A.GF+=x;A.GA+=y;B.GF+=y;B.GA+=x;if(x>y){A.W++;B.L++}else if(x<y){A.L++;B.W++}else{A.D++;B.D++}}
+function standings(c=CS){return c.order.map(id=>{const t=c.table[id];return{id,...t,Pts:t.W*3+t.D,GD:t.GF-t.GA}}).sort((a,b)=>b.Pts-a.Pts||b.GD-a.GD||b.GF-a.GF||clubById(a.id).name.localeCompare(clubById(b.id).name))}
+function leagueResult(gf,ga){
+  const c=CS;if(c.md>=7)return;
+  const r=rng(hash(`res${c.season}d${c.div}m${c.md}`));
+  for(const[i,j]of ROUNDS[c.md]){const a=c.order[i],b=c.order[j];
+    if(i===0||j===0){const opp=i===0?b:a;rec(c,'cpfc',opp,gf,ga);c.results.push({md:c.md+1,opp,gf,ga})}
+    else{const[x,y]=simGame(a,b,r);rec(c,a,b,x,y)}}
+  c.md++;c.last=DAY;
+  if(c.md>=7){
+    const pos=standings(c).findIndex(s=>s.id==='cpfc')+1;
+    const out=c.div===3&&pos===1?'champions':pos<=2&&c.div<3?'up':pos>=7&&c.div>0?'down':'stay';
+    c.over={pos,out};c.history.unshift({season:c.season,div:c.div,pos,out});
+    if(out==='up'||out==='champions')c.choice=pickUpgrades(c);
+  }
+  saveCareer();
+}
+const UPG=[
+ {id:'kai',txt:'Kai: passing +6%',b:{kai:{pas:.06}}},
+ {id:'mo',txt:'Mo: lasts ten more minutes before he fades',b:{mo:{fade:10}}},
+ {id:'tiny',txt:'Tiny: shooting +6%',b:{tiny:{sht:.06}}},
+ {id:'jules',txt:'Jules: dribbling and speed +5%',b:{jules:{drb:.05,spd:.05}}},
+ {id:'sam',txt:'Big Sam: reach +6%',b:{sam:{reach:.06}}},
+ {id:'team',txt:'Whole team: speed +3%',b:{kai:{spd:.03},mo:{spd:.03},tiny:{spd:.03},jules:{spd:.03}}},
+ {id:'nell',txt:'Nell: everything +6%',b:{nell:{spd:.06,pas:.06,sht:.06,tck:.06,drb:.06}}}];
+function pickUpgrades(c){const r=rng(hash(`up${c.season}d${c.div}`)),ids=UPG.map(u=>u.id);for(let i=ids.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]]}return ids.slice(0,3)}
+function takeUpgrade(id){const u=UPG.find(x=>x.id===id);if(!u||!CS.choice)return;for(const p in u.b)for(const k in u.b[p]){CS.boosts[p]=CS.boosts[p]||{};CS.boosts[p][k]=+((CS.boosts[p][k]||0)+u.b[p][k]).toFixed(3)}CS.choice=null;saveCareer();SFX.play('card','E');renderSquad();renderLeague()}
+function nextSeason(){const c=CS;if(!c.over||c.choice)return;if(c.over.out==='up')c.div++;else if(c.over.out==='down')c.div--;c.season++;newSeason(c);saveCareer();SFX.play('whistle',1);renderLeague()}
+const esc=t=>String(t).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+function renderLeague(){
+  const c=CS,st=standings(c);
+  $('#lg-divs').innerHTML=DIVS.map((d,i)=>`<li class="${i===c.div?'on':i<c.div?'done':''}">${i+1}. ${d.name}</li>`).join('');
+  $('#lg-div').textContent=DIVS[c.div].name;
+  $('#lg-sub').textContent=c.md>=7?`Season ${c.season} is finished.`:`Season ${c.season} · Matchday ${c.md+1} of 7`;
+  $('#lg-key').textContent=(c.div<3?'Top two go up. ':'Finish top to win the Premier Bay. ')+(c.div>0?'Bottom two go down.':'Nobody goes down from here.');
+  $('#lg-table').innerHTML='<tr><th>#</th><th>Club</th><th>P</th><th class="wdl">W</th><th class="wdl">D</th><th class="wdl">L</th><th>GD</th><th>Pts</th></tr>'+st.map((x,i)=>{const cl=clubById(x.id),zone=(c.div<3?i<2:i===0)?'up':(c.div>0&&i>=6)?'down':'';return `<tr class="${zone}${x.id==='cpfc'?' us':''}"><td>${i+1}</td><td><span class="dot" style="background:${cl.col}"></span>${esc(cl.name)}</td><td>${x.P}</td><td class="wdl">${x.W}</td><td class="wdl">${x.D}</td><td class="wdl">${x.L}</td><td>${x.GD>0?'+':''}${x.GD}</td><td><b>${x.Pts}</b></td></tr>`}).join('');
+  const o=fixture(),n=totalStars(),t=tierFor(n);
+  $('#lg-fix').innerHTML=o?`<span class="label">Matchday ${c.md+1} of 7</span><div class="vs">Car Park FC <span style="color:var(--mute)">vs</span> <span style="color:${o.col}">${esc(o.name)}</span></div><span>${STYLE_TXT[o.style]} · strength ${'●'.repeat(clamp(Math.round((o.r-.45)*12),1,5))}${'○'.repeat(5-clamp(Math.round((o.r-.45)*12),1,5))}</span><span class="label">${t?`Today's stars: ${n}★. ${t.reward}`:'No puzzle stars yet today, so normal card odds. Solve Today\'s Bay first for a rarer hand.'}</span>`:'<span class="label">No fixtures left this season.</span>';
+  const play=$('#lg-play');play.classList.toggle('hide',!o);
+  const lockedNow=leagueLocked();play.disabled=lockedNow;play.textContent=lockedNow?'Next matchday unlocks tomorrow':(M&&M.mode==='league'&&M.started&&!M.over?'Back to the match':'Play matchday');
+  const end=$('#lg-end');end.classList.toggle('hide',!c.over);
+  if(c.over){
+    const msg={champions:'Champions of the Premier Bay. Car Park FC are the best five in the city.',up:`Promoted to the ${DIVS[Math.min(3,c.div+1)].name}!`,down:`Relegated to the ${DIVS[Math.max(0,c.div-1)].name}. Back up next season.`,stay:`You stay in the ${DIVS[c.div].name} for another season.`}[c.over.out];
+    end.innerHTML=`<h3>Finished ${ordinal(c.over.pos)}</h3><p>${msg}</p>`+(c.choice?`<p class="label">Pick one training upgrade. It lasts for good.</p><div class="row">${c.choice.map(id=>`<button class="btn" data-up="${id}">${UPG.find(u=>u.id===id).txt}</button>`).join('')}</div>`:`<div class="row"><button class="btn go" id="lg-next">Start season ${c.season+1}</button></div>`);
+  }
+  $('#lg-results').innerHTML=c.results.length?c.results.map(r=>`<li><b>MD${r.md}</b>${r.gf>r.ga?'Won':r.gf<r.ga?'Lost':'Drew'} ${r.gf}–${r.ga} vs ${esc(clubById(r.opp).name)}</li>`).reverse().join(''):'<li>No league matches yet this season.</li>';
+  $('#lg-hist').innerHTML=c.history.length?c.history.map(h=>`<li><b>S${h.season}</b>${ordinal(h.pos)} in the ${DIVS[h.div].name}${h.out==='up'?', promoted':h.out==='down'?', relegated':h.out==='champions'?', champions':''}</li>`).join(''):'<li>Season 1 in progress.</li>';
+}
+$('#lg-end').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.up)takeUpgrade(b.dataset.up);else if(b.id==='lg-next')nextSeason()});
+function prepare(mode){
+  if(M&&M.run)M.run=false;
+  if(mode==='league'){
+    if(leagueLocked()||CS.md>=7)return;
+    if(!(M&&M.mode==='league'&&!M.over&&M.md===CS.md&&M.season===CS.season))M=newMatch({mode:'league',opp:fixture()});
+  }else if(!(M&&M.mode==='friendly'&&!M.started))M=newMatch({mode:'friendly'});
+  buildNodes();mdraw();if(!M.started)matchIntro();else mmsg('Paused. Press resume to carry on.','');mui();location.hash='match';
+}
+$('#lg-play').addEventListener('click',()=>prepare('league'));
+$('#lg-friendly').addEventListener('click',()=>prepare('friendly'));
+function renderSquad(){
+  const bo=CS.boosts||{},lab={spd:'speed',pas:'passing',sht:'shooting',tck:'tackling',drb:'dribbling',reach:'reach'};
+  $('#cards').innerHTML=[...SQUAD,BENCH].map(p=>{const b=bo[p.id]||{},tr=Object.entries(b).map(([k,v])=>k==='fade'?`fades ${v} min later`:`${lab[k]} +${Math.round(v*100)}%`).join(', ');return `<div class="card${p.id==='nell'?' bench':''}">${kid(p)}<h3>${p.name}</h3><span class="label">${p.role} · No. ${p.n}</span><span class="t">${p.trait}</span><span>${p.desc}</span>${tr?`<span class="label" style="color:var(--paint)">Trained: ${tr}</span>`:''}</div>`}).join('');
+}
+renderSquad();
 
 /* ---------- Ninety: drawing and controls ---------- */
 const mt=$('#mt');
@@ -934,7 +1122,7 @@ function matchBase(){
   g.append(el('rect',{x:0,y:18,width:15,height:32,...L}));
   g.append(el('rect',{x:W-15,y:18,width:15,height:32,...L}));
   g.append(el('rect',{x:-2.4,y:GY1,width:2.4,height:GY2-GY1,fill:'#ffd23f'}));
-  g.append(el('rect',{x:W,y:GY1,width:2.4,height:GY2-GY1,fill:'#3fa7ff'}));
+  g.append(el('rect',{x:W,y:GY1,width:2.4,height:GY2-GY1,fill:'#3fa7ff',id:'goal-r'}));
   return g;
 }
 mt.append(matchBase());
@@ -945,7 +1133,7 @@ function buildNodes(){
   layer.replaceChildren();nodes=M.P.map(p=>{
     const g=el('g');
     const L=LOOK[p.id];
-    const fill=p.team===0?(p.gk?'#ff5a2e':'#ffd23f'):(p.gk?'#7ed957':'#3fa7ff');
+    const fill=p.team===0?(p.gk?'#ff5a2e':'#ffd23f'):(p.gk?'#7ed957':(M.opp?.col||'#3fa7ff'));
     g.append(el('ellipse',{cx:.4,cy:.6,rx:1.9,ry:1.6,fill:'#0006'}));
     g.append(el('circle',{r:1.8,fill,stroke:'#1b1b1b','stroke-width':.3}));
     g.append(el('circle',{cy:-.3,r:.9,fill:L?L.skin:'#c68642'}));
@@ -953,6 +1141,9 @@ function buildNodes(){
     layer.append(g);return g;
   });
   const bg=el('g');bg.append(el('circle',{r:.75,fill:'#fff',stroke:'#1b1b1b','stroke-width':.2}));layer.append(bg);nodes.ball=bg;
+  const gr=document.getElementById('goal-r');if(gr)gr.setAttribute('fill',M.opp?.col||'#3fa7ff');
+  const th=$('#m-them');th.textContent=M.opp?.abbr||'OPP';th.style.color=M.opp?.col||'';
+  $('#m-ctx').textContent=M.mode==='league'?`${DIVS[CS.div].name} · Matchday ${(M.md??0)+1} of 7 · vs ${M.opp.name} (${STYLE_TXT[M.opp.style].toLowerCase()})`:`Friendly vs ${M.opp?.name||'Rovers'}. Doesn't count in the league.`;
 }
 function mdraw(){
   M.P.forEach((p,i)=>nodes[i].setAttribute('transform',`translate(${p.x.toFixed(2)} ${p.y.toFixed(2)})`));
@@ -977,13 +1168,15 @@ let SPEED=1;
 if(DEV){
   $('#dev').classList.remove('hide');
   $('#dv-card').innerHTML=CARDS.map(c=>`<option value="${c.id}">${RAR[c.r].name}: ${c.name}</option>`).join('');
+  $('#dv-sol').textContent='Show solution (current puzzle)';
   $('#dv-date').value=/^\d{4}-\d{2}-\d{2}$/.test(DEVSEED||'')?DEVSEED:DAY;
   const seed=v=>{try{v?sessionStorage.setItem('bay-dev-seed',v):sessionStorage.removeItem('bay-dev-seed')}catch{}location.reload()};
   $('#dv-rand').addEventListener('click',()=>seed('test-'+Math.random().toString(36).slice(2,8)));
   $('#dv-replay').addEventListener('click',()=>location.reload());
   $('#dv-date-go').addEventListener('click',()=>{const v=$('#dv-date').value;if(v)seed(v===DAY?'':v)});
   $('#dv-sol').addEventListener('click',()=>{if(TUT)return;if(!D.startAt){D.startAt=Date.now();cover()}showSolution()});
-  $('#dv-deal').addEventListener('click',()=>{M.run=false;M=newMatch();M.manual=true;M.luck=$('#dv-luck').value||null;dealHand(M);buildNodes();mdraw();matchIntro();mui();SFX.play('deal',M.hand.map(h=>CARD[h.id].r));location.hash='match'});
+  $('#dv-season').addEventListener('click',()=>{if(CS.md>=7)return;while(CS.md<7){const o=fixture(),r=Math.random,g=[poisson(clamp(1.3+(.64-o.r)*7,.3,3.2),r),poisson(clamp(1.3+(o.r-.64)*7,.3,3.2),r)];CS.last='';leagueResult(g[0],g[1])}CS.last='';renderLeague();location.hash='league'});
+  $('#dv-deal').addEventListener('click',()=>{M.run=false;M=newMatch({mode:'friendly'});M.manual=true;M.luck=$('#dv-luck').value||null;dealHand(M);buildNodes();mdraw();matchIntro();mui();SFX.play('deal',M.hand.map(h=>CARD[h.id].r));location.hash='match'});
   $('#dv-add').addEventListener('click',()=>{if(M.over)return;M.hand.push({id:$('#dv-card').value,used:false});mui();SFX.play('card',CARD[$('#dv-card').value].r)});
   $('#dv-speed').addEventListener('change',e=>{SPEED=+e.target.value});
   $('#dv-skip').addEventListener('click',()=>{if(M.started&&!M.over&&M.t<80){M.t=80;mdraw()}});
@@ -993,7 +1186,7 @@ if(DEV){
 function mmsg(t,c){const m=$('#m-msg');m.textContent=t;m.className='msg'+(c?' '+c:'')}
 function mui(){
   const go=$('#m-go');
-  go.textContent=M.over?'Play again':M.run?'Pause':M.started?'Resume':'Kick off';
+  go.textContent=M.over?(M.mode==='league'?'Back to the league':'Another friendly'):M.run?'Pause':M.started?'Resume':'Kick off';
   const lock=M.started||M.over;
   document.querySelectorAll('#c-ment button').forEach(b=>{b.setAttribute('aria-pressed',String(+b.dataset.v===M.ment[0]));b.disabled=lock});
   document.querySelectorAll('#c-style button').forEach(b=>{b.setAttribute('aria-pressed',String(b.dataset.v===M.style));b.disabled=lock});
@@ -1005,7 +1198,7 @@ function setup(fn){if(M.started||M.over)return;fn();mui()}
 $('#c-ment').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;setup(()=>{M.ment[0]=+b.dataset.v})});
 $('#c-style').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;setup(()=>{M.style=b.dataset.v})});
 $('#m-go').addEventListener('click',()=>{
-  if(M.over){M=newMatch();buildNodes();mdraw();matchIntro();mui();SFX.play('deal',M.hand.map(h=>CARD[h.id].r));return}
+  if(M.over){if(M.mode==='league'){location.hash='league';return}M=newMatch({mode:'friendly'});buildNodes();mdraw();matchIntro();mui();SFX.play('deal',M.hand.map(h=>CARD[h.id].r));return}
   if(M.run){M.run=false;mmsg('Paused.','');mui();return}
   if(!M.started){SFX.play('whistle',1);$('#m-cover').classList.add('hide');M.started=true;logIt(M,'Kick-off.');mmsg('Play a card when the moment comes.','')}
   else mmsg('Back on.','');
@@ -1013,51 +1206,56 @@ $('#m-go').addEventListener('click',()=>{
 });
 const seenMatchTut=()=>{try{return localStorage.getItem('bay-tut-m')==='done'}catch{return false}};
 $('#m-cover-ok').addEventListener('click',()=>{try{localStorage.setItem('bay-tut-m','done')}catch{}$('#m-cover').classList.add('hide');SFX.play('tap')});
+$('#m-back').addEventListener('click',()=>{location.hash='league'});
 $('#m-how').addEventListener('click',()=>{if(M.run){M.run=false;mmsg('Paused.','');mui()}$('#m-cover').classList.remove('hide')});
 function matchIntro(){
-  const t=luckInfo(M.luck);
-  mmsg(M.luck?`Today's Bay solved: ${t.name}. ${t.reward}`:'Car Park FC vs Park Lane Rovers. Solve Today\'s Bay fast for a rarer hand.',M.luck?'good':'');
+  const t=luckInfo(M.luck),o=M.opp?.name||'Rovers';
+  if(M.mode==='league')mmsg(M.luck?`Matchday ${(M.md??0)+1} vs ${o}. Today's stars: ${totalStars()}★. ${t.reward}`:`Matchday ${(M.md??0)+1} vs ${o}. No puzzle stars yet, so normal card odds.`,M.luck?'good':'');
+  else mmsg(`Friendly vs ${o}. Normal card odds, and the result doesn't count.`,'');
 }
 
 /* ---------- views, persistence, boot ---------- */
 function route(){
   if(location.hash==='#dev'&&!DEV){try{localStorage.setItem('bay-dev','1')}catch{}location.hash='puzzle';location.reload();return}
-  const v=location.hash==='#match'?'match':'puzzle';
+  const v=location.hash==='#match'?'match':location.hash==='#league'?'league':'puzzle';
   $('#v-puzzle').classList.toggle('hide',v!=='puzzle');
+  $('#v-league').classList.toggle('hide',v!=='league');
   $('#v-match').classList.toggle('hide',v!=='match');
   $('#tab-puzzle').toggleAttribute('aria-current',v==='puzzle');if(v==='puzzle')$('#tab-puzzle').setAttribute('aria-current','page');
-  $('#tab-match').toggleAttribute('aria-current',v==='match');if(v==='match')$('#tab-match').setAttribute('aria-current','page');
+  $('#tab-league').toggleAttribute('aria-current',v!=='puzzle');if(v!=='puzzle')$('#tab-league').setAttribute('aria-current','page');
+  if(v==='league')renderLeague();
   if(v==='match'&&M&&!M.started&&!seenMatchTut())$('#m-cover').classList.remove('hide');
   if(v!=='match'&&M&&M.run){M.run=false;mmsg('Paused while you were away.','');mui()}
-  if(v==='match'&&M&&!M.started&&!M.manual&&M.luck!==luckNow()){M.luck=luckNow();dealHand(M);matchIntro();mui()}
+  if(v==='match'&&M&&!M.started&&!M.manual&&M.mode==='league'&&M.luck!==luckNow()){M.luck=luckNow();dealHand(M);matchIntro();mui()}
 }
 addEventListener('hashchange',route);
 
 function start(data){
-  if(!DEV&&data&&data.pz&&data.day===DAY&&!D.done){P={...data.pz,busy:false}}
-  if(data&&data.M&&data.M.hand){M=data.M;M.run=false}else M=newMatch();
+  if(!DEV&&data&&data.pz&&data.day===DAY&&data.pz.stg===STG&&!D.done){P={st:data.pz.st,acts:data.pz.acts,codes:data.pz.codes,busy:false}}
+  if(data&&data.M&&data.M.hand&&data.M.opp){M=data.M;M.run=false}else M=(!leagueLocked()&&CS.md<7)?newMatch({mode:'league',opp:fixture()}):newMatch({mode:'friendly'});
   buildNodes();mdraw();mui();
   if(M.started&&!M.over)mmsg('Paused. Press resume to carry on.','');else if(!M.started)matchIntro();
-  if(!D.startAt&&(D.tries.length||P.acts.length)){D.startAt=Date.now();store.set(dayKey,D)}
+  if(!D.startAt&&(D.tries.length||P.acts.length)){D.startAt=Date.now();saveDay()}
+  renderLeague();
   draw(P.st);cover();ui();
   if(!D.startAt&&!D.done)say('Press reveal when you\'re ready. Faster solves mean rarer cards.','');
   if(!seenTut()&&!D.startAt&&!D.done)startTut();
-  else if(D.done){say(D.won?`Solved today in ${D.best} touches, ${fmt(D.time)}: ${tierOf(D.time,D.best===PZ.par).name}. New puzzle tomorrow.`:`No tries left today. New puzzle tomorrow.`,D.won?'good':'bad');if(!D.won)showSolution()}
+  else if(allDone()){say(`All three puzzles done today: ${totalStars()} of 9 stars. New ones tomorrow.`,'good')}
   else if(P.acts.length)say(`${MAXT-P.acts.length} touches left.`,'');
   else say(D.tries.length?`${MAXTRY-D.tries.length} tries left. Read the defenders first.`:'Your move. Read the defenders first.','');
   route();
 }
-window.claude?.hot?.snapshot(()=>({day:DAY,pz:{st:P.st,acts:P.acts,codes:P.codes},M}));
+window.claude?.hot?.snapshot(()=>({day:DAY,pz:{stg:STG,st:P.st,acts:P.acts,codes:P.codes},M}));
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 window.__bayRefresh=()=>{
-  const nd=store.get(dayKey,null);
-  if(nd){for(const k of Object.keys(D))delete D[k];Object.assign(D,nd)}
+  if(!DEV){DAYREC=normDay(store.get(dayKey,null));const st=stageNow();if(st!==STG||!P.acts.length)setStage(st);else D=DAYREC.puz[STG]}
+  CS=loadCareer();renderSquad();
   ladderKey='';cover();if(!TUT&&(D.startAt||D.done))draw(P.st);ui();
-  if(D.done&&!P.busy&&!TUT)say(D.won?`Solved today in ${D.best} touches, ${fmt(D.time)}: ${tierOf(D.time,D.best===PZ.par).name}. New puzzle tomorrow.`:'No tries left today. New puzzle tomorrow.',D.won?'good':'bad');
-  if(M&&!M.started&&!M.manual&&M.luck!==luckNow()){M.luck=luckNow();dealHand(M);matchIntro()}
-  if(M)mui();
+  if(allDone()&&!P.busy&&!TUT)say(`All three puzzles done today: ${totalStars()} of 9 stars. New ones tomorrow.`,'good');
+  if(M&&!M.started&&!M.manual&&M.mode==='league'&&M.luck!==luckNow()){M.luck=luckNow();dealHand(M);matchIntro()}
+  if(M)mui();renderLeague();
 };
-window.__cpfc={get P(){return P},PZ,act,generate,hash,deal:dealHand,CARD,get M(){return M},tick,play};
+window.__cpfc={get P(){return P},get PZ(){return PZ},get PZS(){return PZS},get STG(){return STG},get CS(){return CS},leagueResult,standings,ROUNDS,act,generate,hash,deal:dealHand,CARD,get M(){return M},tick,play};
 }
 </script>
 <script type="module">
@@ -1072,12 +1270,17 @@ const LS={
   clear(){for(const k of this.keys())try{localStorage.removeItem(k)}catch{}}
 };
 function local(){
-  const o={days:{},stats:null,cards:null,record:null};
-  for(const k of LS.keys()){const v=LS.get(k);if(k.startsWith('cpfc-day-'))o.days[k.slice(9)]=v;else if(k==='cpfc-stats')o.stats=v;else if(k==='cpfc-cards')o.cards=v;else if(k==='cpfc-record')o.record=v}
+  const o={days:{},stats:null,cards:null,record:null,career:null};
+  for(const k of LS.keys()){const v=LS.get(k);if(k.startsWith('cpfc-day-'))o.days[k.slice(9)]=v;else if(k==='cpfc-stats')o.stats=v;else if(k==='cpfc-cards')o.cards=v;else if(k==='cpfc-record')o.record=v;else if(k==='cpfc-career')o.career=v}
   return o;
 }
+function normD(x){if(!x)return null;if(x.puz)return x;return{v:2,puz:[x,null,null]}}
 function mergeDay(a,b){
-  if(!a)return b;if(!b)return a;
+  a=normD(a);b=normD(b);if(!a)return b;if(!b)return a;
+  return{v:2,puz:[0,1,2].map(i=>mergeOne(a.puz[i],b.puz[i]))};
+}
+function mergeOne(a,b){
+  if(!a)return b||null;if(!b)return a;
   if(!!a.won!==!!b.won)return a.won?a:b;
   if(!!a.done!==!!b.done)return a.done?a:b;
   const ta=a.tries?.length||0,tb=b.tries?.length||0;if(ta!==tb)return ta>tb?a:b;
@@ -1088,11 +1291,13 @@ const maxOf=(a,b)=>{if(!a&&!b)return null;const o={...(a||{})};for(const k in b|
 function mergeStats(a,b){if(!a)return b||null;if(!b)return a;const w=(a.last||'')>=(b.last||'')?a:b;return{...w,best:Math.max(a.best||0,b.best||0),played:Math.max(a.played||0,b.played||0)}}
 function merge(l,c){
   const days={...(c.days||{})};for(const d in l.days)days[d]=mergeDay(l.days[d],days[d]);
-  return{days,stats:mergeStats(l.stats,c.stats),cards:maxOf(l.cards,c.cards),record:maxOf(l.record,c.record)};
+  const prog=x=>x?((x.history?.length||0)*100+(x.md||0)+(x.over?50:0)):-1;
+  const career=prog(c.career)>prog(l.career)?c.career:(l.career||c.career||null);
+  return{days,stats:mergeStats(l.stats,c.stats),cards:maxOf(l.cards,c.cards),record:maxOf(l.record,c.record),career};
 }
 function apply(m){
   for(const d in m.days)if(m.days[d])LS.set('cpfc-day-'+d,m.days[d]);
-  if(m.stats)LS.set('cpfc-stats',m.stats);if(m.cards)LS.set('cpfc-cards',m.cards);if(m.record)LS.set('cpfc-record',m.record);
+  if(m.stats)LS.set('cpfc-stats',m.stats);if(m.cards)LS.set('cpfc-cards',m.cards);if(m.record)LS.set('cpfc-record',m.record);if(m.career)LS.set('cpfc-career',m.career);
 }
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 let fb=null,user=null,timer=0,busy=false,again=false;
@@ -1101,7 +1306,7 @@ function note(t){$('#acct-s').textContent=t}
 function render(){
   const on=signedIn();
   $('#acct-t').textContent=on?`Signed in as ${(user.displayName||'player').split(' ')[0]}.`:'Playing as a guest. Your progress lives in this browser only.';
-  if(!on)note('Sign in to keep your streak, cards and record on every device.');
+  if(!on)note('Sign in to keep your streak, cards and league career on every device.');
   $('#acct-in').classList.toggle('hide',on);
   $('#acct-out').classList.toggle('hide',!on);
   $('#acct-del').classList.toggle('hide',!on);
