@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bay Five</title>
-<meta name="claude:search" content="Bay Five is a street football game set in a car park. Today's Bay is a daily time-attack puzzle: reveal one frozen attacking moment and score in three touches or fewer, and the faster you solve it the rarer the cards you get. In Ninety you manage the five-a-side Car Park FC through a 90-second match using a hand of five tactic cards in Common, Rare, Epic and Legendary rarities, and collect them all. Chalk pitch on dark asphalt with yellow paint, like a football puzzle crossed with a card-based mini manager game.">
+<meta name="claude:search" content="Bay Five is a street football game set in a car park. Today's Bay is a daily time-attack puzzle: reveal one frozen attacking moment and score in three touches or fewer, and the faster you solve it the rarer the cards you get. In Ninety you manage the five-a-side Car Park FC through a 90-second match using a hand of five tactic cards in Common, Rare, Epic and Legendary rarities, and collect them all. A hands-on tutorial teaches passing, dribbling and shooting, with synthesized sound effects. Chalk pitch on dark asphalt with yellow paint, like a football puzzle crossed with a card-based mini manager game.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
@@ -112,6 +112,13 @@ main>.acct{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;backgrou
 .acct .btn{min-height:44px}
 .acct .btn.warn{border-color:var(--cone);color:var(--cone)}
 .acct .btn.warn.armed{background:var(--cone);color:#1b1b1b}
+nav{align-items:center}
+nav .snd{width:44px;height:44px;border-radius:50%;border:2px solid #1b1b1b;background:transparent;color:#1b1b1b;display:inline-grid;place-items:center;padding:0;cursor:pointer}
+nav .snd svg{width:22px;height:22px}
+.coach{background:#111214;border:2px solid var(--paint);border-radius:12px;padding:12px 14px;margin-bottom:10px;display:grid;gap:8px}
+.coach .head{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.coach b{font-family:Bungee,Impact,sans-serif;font-weight:400;color:var(--paint);font-size:20px}
+.coach p{margin:0}
 footer{padding-block:20px 32px;color:var(--mute);font-size:14px}
 .hide{display:none!important}
 .overlay{font-family:Bungee,Impact,sans-serif}
@@ -126,6 +133,7 @@ footer{padding-block:20px 32px;color:var(--mute);font-size:14px}
     <nav aria-label="Modes">
       <a href="#puzzle" id="tab-puzzle">Today's Bay</a>
       <a href="#match" id="tab-match">Ninety</a>
+      <button class="snd" id="snd" aria-pressed="true" aria-label="Sound on"></button>
     </nav>
   </div>
 </header>
@@ -138,8 +146,15 @@ footer{padding-block:20px 32px;color:var(--mute);font-size:14px}
     <button class="btn warn hide" id="acct-del">Delete account</button>
   </div>
   <section id="v-puzzle" class="game" aria-label="Today's Bay">
+ <div>
+    <div class="coach hide" id="coach" aria-live="polite">
+      <div class="head"><b id="coach-k"></b><span class="label" id="coach-n"></span></div>
+      <p id="coach-t"></p>
+      <div class="row"><button class="btn go hide" id="coach-next">Next</button><button class="btn" id="coach-skip">Skip tutorial</button></div>
+    </div>
     <div class="board"><svg id="pz" viewBox="0 0 600 480" role="img" aria-label="Puzzle pitch"></svg>
-      <div class="cover hide" id="pz-cover"><h3 id="pz-cover-t">Today's Bay</h3><p>Time attack. The clock starts the moment you reveal the board and keeps running across all three tries. Solve it faster for rarer cards in today's match.</p><button class="btn go" id="pz-start">Reveal and start the clock</button></div></div>
+      <div class="cover hide" id="pz-cover"><h3 id="pz-cover-t">Today's Bay</h3><p>Time attack. The clock starts the moment you reveal the board and keeps running across all three tries. Solve it faster for rarer cards in today's match.</p><div class="row" style="justify-content:center"><button class="btn go" id="pz-start">Reveal and start the clock</button><button class="btn" id="pz-tut2">How to play (no clock)</button></div></div></div>
+ </div>
     <div class="panel">
       <h2 id="pz-title">Daily puzzle</h2>
       <p id="pz-sub" class="sub"></p>
@@ -149,6 +164,7 @@ footer{padding-block:20px 32px;color:var(--mute);font-size:14px}
       <div class="row">
         <button class="btn" id="pz-reset">Start this try again</button>
         <button class="btn go hide" id="pz-share">Copy result</button>
+        <button class="btn" id="pz-tut">How to play</button>
       </div>
       <ul class="how">
         <li><b>Pass</b>Tap a teammate.</li>
@@ -161,12 +177,13 @@ footer{padding-block:20px 32px;color:var(--mute);font-size:14px}
   </section>
 
   <section id="v-match" class="game hide" aria-label="Ninety match">
-    <div class="board"><svg id="mt" viewBox="-4 -4 113 76" role="img" aria-label="Match pitch"></svg></div>
+    <div class="board"><svg id="mt" viewBox="-4 -4 113 76" role="img" aria-label="Match pitch"></svg>
+      <div class="cover hide" id="m-cover"><h3>How Ninety works</h3><p>A 90-second five-a-side match. Each second is a minute.</p><p>Before kick-off, set your shape and passing for free. Once the whistle goes, your only calls are the five cards in your hand, one use each. Rarer cards are stronger: Common, Rare, Epic, then Legendary.</p><p>Watch Mo: he's the fastest kid out there, but he fades after 60 seconds.</p><button class="btn go" id="m-cover-ok">Got it</button></div></div>
     <div class="panel">
       <div class="sbar"><span class="sb"><span class="us">CPFC</span> <span id="m-score">0 – 0</span> <span class="them">Rovers</span></span><span class="sb" id="m-time">0'</span></div>
       <div class="clock"><i id="m-clock"></i></div>
       <div id="m-msg" class="msg" aria-live="polite"></div>
-      <div class="row"><button class="btn go" id="m-go">Kick off</button><span class="label" id="m-fx"></span></div>
+      <div class="row"><button class="btn go" id="m-go">Kick off</button><button class="btn" id="m-how">How it works</button><span class="label" id="m-fx"></span></div>
       <div class="calls">
         <div><div class="label">Shape (free before kick-off)</div><div class="seg" id="c-ment">
           <button data-v="1">Press high</button><button data-v="0">Balanced</button><button data-v="-1">Sit deep</button></div></div>
@@ -204,6 +221,32 @@ const $=s=>document.querySelector(s);
 const NS='http://www.w3.org/2000/svg';
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}window.__baySync?.()}};
+const SFX=(()=>{
+  let ctx=null,on=true;try{on=localStorage.getItem('bay-sound')!=='off'}catch{}
+  const ac=()=>{if(!on)return null;if(!ctx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;ctx=new C()}if(ctx.state==='suspended')ctx.resume();return ctx};
+  function tone(f,d,{type='sine',vol=.2,at=0,slide=0}={}){const c=ac();if(!c)return;const t=c.currentTime+at,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(30,f*slide),t+d);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(c.destination);o.start(t);o.stop(t+d+.05)}
+  function noise(d,{vol=.2,at=0,freq=1000,q=1}={}){const c=ac();if(!c)return;const t=c.currentTime+at,n=Math.max(1,Math.floor(c.sampleRate*d)),buf=c.createBuffer(1,n,c.sampleRate),ch=buf.getChannelData(0);for(let i=0;i<n;i++)ch[i]=Math.random()*2-1;const src=c.createBufferSource();src.buffer=buf;const fl=c.createBiquadFilter();fl.type='bandpass';fl.frequency.value=freq;fl.Q.value=q;const g=c.createGain();g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);src.connect(fl).connect(g).connect(c.destination);src.start(t)}
+  const S={
+    tap(){tone(660,.06,{type:'triangle',vol:.06})},
+    kick(){tone(150,.14,{vol:.5,slide:.4});noise(.05,{vol:.25,freq:2500})},
+    pass(){tone(190,.1,{vol:.35,slide:.5});noise(.04,{vol:.15,freq:3000})},
+    dribble(){for(const a of[0,.1,.2])tone(120,.06,{vol:.22,at:a,slide:.6})},
+    whistle(n=1){for(let i=0;i<n;i++){const d=n>1&&i===n-1?.55:.22,a=i*.34;tone(2900,d,{vol:.07,at:a});tone(3120,d,{vol:.05,at:a})}},
+    goal(){noise(1.5,{vol:.22,freq:900,q:.4});[523,659,784,1047].forEach((f,i)=>tone(f,.26,{type:'square',vol:.06,at:.09*i}))},
+    concede(){[392,330,262].forEach((f,i)=>tone(f,.24,{type:'triangle',vol:.12,at:.13*i}))},
+    fail(){tone(150,.4,{type:'sawtooth',vol:.07,slide:.6})},
+    save(){noise(.14,{vol:.3,freq:600});tone(210,.12,{vol:.2,slide:.7})},
+    step(){tone(880,.09,{type:'triangle',vol:.08});tone(1320,.12,{type:'triangle',vol:.06,at:.08})},
+    card(r){const seq={C:[660],R:[660,880],E:[523,659,880],L:[523,659,784,1047,1319]}[r]||[660];seq.forEach((f,i)=>tone(f,.2,{type:r==='L'?'triangle':'sine',vol:.1,at:i*.07}));if(r==='L')noise(.7,{vol:.05,freq:6500,q:.7,at:.25})},
+    deal(rs){rs.forEach((r,i)=>noise(.05,{vol:.12,freq:4000,at:i*.12}));const top=rs.includes('L')?'L':rs.includes('E')?'E':null;if(top)setTimeout(()=>S.card(top),rs.length*120)}
+  };
+  return{play(k,...a){try{S[k]?.(...a)}catch{}},get on(){return on},set on(v){on=v;try{localStorage.setItem('bay-sound',v?'on':'off')}catch{}}};
+})();
+const ICON_ON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+const ICON_OFF='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+function sndUI(){const b=document.getElementById('snd');b.innerHTML=SFX.on?ICON_ON:ICON_OFF;b.setAttribute('aria-pressed',String(SFX.on));b.setAttribute('aria-label',SFX.on?'Sound on':'Sound off')}
+sndUI();
+document.getElementById('snd').addEventListener('click',()=>{SFX.on=!SFX.on;sndUI();SFX.play('tap')});
 const el=(tag,at={},txt)=>{const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);if(txt!=null)e.textContent=txt;return e};
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -386,10 +429,10 @@ function ballAt(x,y){const g=el('g',{transform:`translate(${x} ${y})`});g.append
 
 function carrierBall(st){const c=st.atk[st.ball];return{x:c.x+11,y:c.y-13}}
 function draw(st,ball,preview){
-  if(!D.startAt&&!D.done){svg.replaceChildren(base.cloneNode(true));return}
+  if(!TUT&&!D.startAt&&!D.done){svg.replaceChildren(base.cloneNode(true));return}
   svg.replaceChildren(base.cloneNode(true));
   const c=st.atk[st.ball],T=TR[c.id];
-  const over=D.done||P.busy;
+  const over=TUT?(TUT.busy||!!TSTEPS[TUT.i].text):(D.done||P.busy);
   // dribble range
   if(!over)svg.append(el('circle',{cx:c.x,cy:c.y,r:T.drib,fill:'#ffd23f0d',stroke:'#ffd23f88','stroke-width':2,'stroke-dasharray':'6 6'}));
   // marking lines
@@ -406,10 +449,15 @@ function draw(st,ball,preview){
   st.atk.forEach((a,i)=>{const L=LOOK[a.id];svg.append(sprite(a.x,a.y,{fill:'#ffd23f',n:L.n,label:L.name,skin:L.skin,hair:L.hair,ring:(sel&&sel.a.t==='pass'&&sel.a.i===i)?'#fff':null}))});
   const b=ball||carrierBall(st);
   svg.append(ballAt(b.x,b.y));
+  if(TUT&&!over){
+    const hi=TSTEPS[TUT.i].hi;
+    if(hi==='kai'){const k=st.atk.find(a=>a.id==='kai');const ring=el('circle',{cx:k.x,cy:k.y,r:26,fill:'none',stroke:'#ffd23f','stroke-width':3});if(!RM)ring.append(el('animate',{attributeName:'r',values:'22;32;22',dur:'1.2s',repeatCount:'indefinite'}));svg.append(ring)}
+    if(hi==='goal'){const g=el('rect',{x:244,y:-2,width:112,height:26,rx:4,fill:'none',stroke:'#ffd23f','stroke-width':4});if(!RM)g.append(el('animate',{attributeName:'opacity',values:'1;.2;1',dur:'1.2s',repeatCount:'indefinite'}));svg.append(g)}
+  }
 }
 function pt(e){const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())}
 function pick(p){
-  const st=P.st,c=st.atk[st.ball],T=TR[c.id];
+  const st=cur(),c=st.atk[st.ball],T=TR[c.id];
   if(p.y<46&&p.x>GOAL.x1-8&&p.x<GOAL.x2+8){const a={t:'shot',x:p.x};return{a,to:{x:clamp(p.x,GOAL.x1+6,GOAL.x2-6),y:GOAL.y},key:'s'+Math.round(p.x/6)}}
   for(let i=0;i<st.atk.length;i++){if(i!==st.ball&&dist(st.atk[i],p)<26)return{a:{t:'pass',i},to:st.atk[i],key:'p'+i}}
   if(dist(c,p)<=26)return null;
@@ -432,16 +480,19 @@ function tween(from,to,ballFrom,ballTo,ms){
   });
 }
 const CODE={pass:'➡️',drib:'🏃',shot:'⚽'};
+const SOUND={pass:'pass',drib:'dribble',shot:'kick'};
+function endSound(r){if(r.end==='goal')SFX.play('goal');else if(r.end==='lost')SFX.play(/keeper/.test(r.why)?'save':'fail')}
 async function play(sp){
   const r=act(P.st,sp.a);
   if(r.bad){say(r.bad,'');return}
+  SFX.play(SOUND[sp.a.t]);
   P.busy=true;sel=null;hov=null;P.tClick=Date.now();
   const st0=P.st,b0=carrierBall(st0);
   const target=r.end&&r.at&&!r.to?{x:r.at.x,y:r.at.y}:r.to?r.to:carrierBall(r.st);
   const endBall=r.end==='lost'&&r.at?{x:r.at.x,y:r.at.y}:target;
   await tween(st0,r.st||st0,b0,endBall,sp.a.t==='shot'?380:520);
   P.st=r.st||st0;P.acts.push(sp.a);P.codes.push(CODE[sp.a.t]);
-  P.busy=false;
+  P.busy=false;endSound(r);
   if(r.end==='goal'){finishTry(true,r.why)}
   else if(r.end==='lost'){finishTry(false,r.why)}
   else if(P.acts.length>=MAXT){finishTry(false,'Out of touches. You have to shoot by the third.')}
@@ -497,12 +548,12 @@ function ladder(){
 function clock(){$('#pz-clock').textContent=fmt(D.done&&!D.won?(D.endAt||Date.now())-(D.startAt||Date.now()):elapsed());ladder()}
 setInterval(()=>{if(D.startAt&&!D.done)clock()},100);
 function cover(){
-  const show=!D.startAt&&!D.done;
+  const show=!TUT&&!D.startAt&&!D.done;
   $('#pz-cover').classList.toggle('hide',!show);
   $('#pz-cover-t').textContent=`Today's Bay #${NUM}`;
   if(show)svg.replaceChildren(base.cloneNode(true));
 }
-$('#pz-start').addEventListener('click',()=>{D.startAt=Date.now();store.set(dayKey,D);cover();draw(P.st);say('Clock\'s running. Read the defenders.','');clock();ui()});
+$('#pz-start').addEventListener('click',()=>{SFX.play('whistle',1);D.startAt=Date.now();store.set(dayKey,D);cover();draw(P.st);say('Clock\'s running. Read the defenders.','');clock();ui()});
 function ui(){
   $('#pz-title').textContent=`Today's Bay #${NUM}`;
   const s=store.get('cpfc-stats',{streak:0});
@@ -510,20 +561,80 @@ function ui(){
   pips($('#pz-touch'),MAXT,P.acts.length,'on');
   pips($('#pz-tries'),MAXTRY,D.tries.length,'x');
   $('#pz-share').classList.toggle('hide',!D.done);
-  $('#pz-reset').disabled=D.done||!D.startAt;
+  $('#pz-reset').disabled=D.done||!D.startAt||!!TUT;
+  $('#pz-tut').disabled=!!TUT||!!(D.startAt&&!D.done);
   clock();
 }
 function resetTry(){if(D.done||P.busy)return;P={st:PZ.st,acts:[],codes:[],busy:false};sel=null;say(D.tries.length?'Fresh start. Same moment, same defenders.':'Your move. Read the defenders first.','');draw(P.st);ui()}
-svg.addEventListener('pointermove',e=>{if(D.done||P.busy||e.pointerType==='touch')return;const sp=pick(pt(e));const k=sp?.key;if(k===hov?.key)return;hov=sp;draw(P.st,null,sp?{...sp,r:act(P.st,sp.a)}:null)});
-svg.addEventListener('pointerleave',()=>{if(D.done||P.busy)return;hov=null;draw(P.st)});
+svg.addEventListener('pointermove',e=>{if(locked()||e.pointerType==='touch')return;const sp=pick(pt(e));const k=sp?.key;if(k===hov?.key)return;hov=sp;draw(cur(),null,sp?{...sp,r:act(cur(),sp.a)}:null)});
+svg.addEventListener('pointerleave',()=>{if(locked())return;hov=null;draw(cur())});
 svg.addEventListener('click',e=>{
-  if(D.done||P.busy)return;
+  if(locked())return;
   const sp=pick(pt(e));
-  if(!sp){sel=null;draw(P.st);return}
+  if(!sp){sel=null;draw(cur());return}
   const touch=e.pointerType==='touch'||(e.pointerType===''&&matchMedia('(hover: none)').matches);
-  if(touch&&(!sel||sel.key!==sp.key)){sel=sp;const r=act(P.st,sp.a);draw(P.st,null,{...sp,r});say(r.bad||'Tap again to confirm.','');return}
-  play(sp);
+  if(touch&&(!sel||sel.key!==sp.key)){sel=sp;const r=act(cur(),sp.a);draw(cur(),null,{...sp,r});say(r.bad||'Tap again to confirm.','');return}
+  TUT?tutPlay(sp):play(sp);
 });
+
+/* ---------- tutorial: a practice moment with no clock ---------- */
+let TUT=null;
+const cur=()=>TUT?TUT.st:P.st;
+const locked=()=>TUT?(TUT.busy||!!TSTEPS[TUT.i].text):(D.done||P.busy||!D.startAt);
+const TUT_ST={atk:[{id:'mo',x:120,y:400},{id:'kai',x:300,y:285},{id:'tiny',x:455,y:205},{id:'jules',x:165,y:225}],
+  def:[{n:2,x:205,y:318,role:'press'},{n:3,x:435,y:150,role:'mark',man:'tiny'},{n:5,x:185,y:172,role:'mark',man:'jules'},{n:6,x:150,y:340,role:'mark',man:'mo'}],
+  gk:{n:1,x:300,y:34},ball:0};
+const TSTEPS=[
+  {k:'Pass',hi:'kai',allow:['pass'],t:'Mo has the ball, and No. 2 in the orange ring is coming to press him. Tap Kai to pass. Before you tap, a yellow line means the lane is clear and a red one means a defender cuts it out.'},
+  {k:'Dribble',hi:'ring',allow:['drib'],t:'The faded figures show where defenders move after your touch. Tap open space inside Kai\'s dashed circle to carry the ball towards goal. Keep clear of the orange ring or you\'ll be tackled.'},
+  {k:'Shoot',hi:'goal',allow:['shot','drib'],t:'Tap inside the goal to shoot. Aim for a corner, away from the keeper in green. Too far out? Dribble closer first.'},
+  {k:"Today's Bay",text:true,t:'That\'s the whole idea. Every day there\'s a new moment: score in three touches or fewer, with three tries. The clock starts when you reveal the board, and the faster you solve it, the rarer the cards you get for today\'s match.'},
+  {k:'Ninety',text:true,last:true,t:'In Ninety you play a 90-second match. Your only calls are five cards, one use each, and rarer cards are stronger. Each kid has a trait in both modes: Kai threads tight passes, Mo carries the ball far, Tiny shoots from distance, Jules is hard to tackle.'}
+];
+const seenTut=()=>{try{return localStorage.getItem('bay-tut')==='done'}catch{return false}};
+function renderCoach(){
+  const s=TSTEPS[TUT.i];
+  $('#coach-k').textContent=s.k;$('#coach-n').textContent=`Step ${TUT.i+1} of ${TSTEPS.length}`;$('#coach-t').textContent=s.t;
+  $('#coach-next').classList.toggle('hide',!s.text);$('#coach-next').textContent=s.last?'Start today\'s puzzle':'Next';
+  $('#coach-skip').classList.toggle('hide',!!s.last);
+}
+function startTut(){
+  if(D.startAt&&!D.done)return;
+  TUT={i:0,st:TUT_ST,busy:false};sel=null;hov=null;
+  $('#pz-cover').classList.add('hide');$('#coach').classList.remove('hide');
+  renderCoach();draw(TUT.st);say('Practice round. No clock, and no tries used.','');ui();
+  $('#coach').scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'});
+}
+function endTut(){
+  try{localStorage.setItem('bay-tut','done')}catch{}
+  TUT=null;sel=null;hov=null;$('#coach').classList.add('hide');
+  cover();
+  if(D.startAt||D.done)draw(P.st);
+  say(D.done?'Today\'s puzzle is done. New one tomorrow.':D.startAt?'Clock\'s running. Read the defenders.':'Press reveal when you\'re ready. Faster solves mean rarer cards.','');
+  ui();
+}
+async function tutPlay(sp){
+  const s=TSTEPS[TUT.i];
+  if(!s.allow.includes(sp.a.t)){say({Pass:'Not yet. Tap Kai to pass to him first.',Dribble:'This step is a dribble: tap open space inside the dashed circle.'}[s.k]||'Tap inside the goal to shoot.','');return}
+  const st0=TUT.st,r=act(st0,sp.a);
+  if(r.bad){say(r.bad+(s.k==='Shoot'?' Dribble closer first.':''),'');return}
+  SFX.play(SOUND[sp.a.t]);
+  TUT.busy=true;sel=null;hov=null;
+  const target=r.end&&r.at&&!r.to?{x:r.at.x,y:r.at.y}:r.to?r.to:carrierBall(r.st);
+  const endBall=r.end==='lost'&&r.at?{x:r.at.x,y:r.at.y}:target;
+  await tween(st0,r.st||st0,carrierBall(st0),endBall,sp.a.t==='shot'?380:520);
+  if(!TUT)return;
+  TUT.busy=false;endSound(r);
+  if(r.end==='lost'){say(`${r.why} No harm done in practice. Try again.`,'bad');draw(st0);return}
+  TUT.st=r.st||st0;
+  if(r.end==='goal'){say('Goal! You read it perfectly.','good');TUT.i=3;renderCoach();draw(TUT.st,{x:clamp(sp.a.x,256,344),y:10});return}
+  if(s.k==='Shoot'){say('Closer. Now shoot.','');draw(TUT.st);return}
+  SFX.play('step');TUT.i++;renderCoach();say(r.msg,'good');draw(TUT.st);
+}
+$('#coach-next').addEventListener('click',()=>{if(!TUT)return;SFX.play('tap');if(TSTEPS[TUT.i].last)endTut();else{TUT.i++;renderCoach()}});
+$('#coach-skip').addEventListener('click',()=>{if(TUT)endTut()});
+$('#pz-tut').addEventListener('click',startTut);
+$('#pz-tut2').addEventListener('click',startTut);
 $('#pz-reset').addEventListener('click',resetTry);
 $('#pz-share').addEventListener('click',async()=>{
   const lines=D.tries.map((t,i)=>`Try ${i+1}: ${t.join('')}`).join('\n');
@@ -579,6 +690,7 @@ function doShot(m,p){
   const aimY=thunder?34+(R()-.5)*3:34+(R()-.5)*(5.5+(1-sht)*8);
   const ang=Math.atan2(aimY-p.y,gx-p.x);const v=40+sht*16;
   Object.assign(b,{own:null,vx:Math.cos(ang)*v,vy:Math.sin(ang)*v,last:m.P.indexOf(p),cool:.3,shot:p.team,gkTry:false,unsave:thunder});
+  if(m===M)SFX.play('kick');
 }
 function choosePass(m,p){
   const dir=p.team===0?1:-1,style=p.team===0?m.style:'short';
@@ -682,7 +794,7 @@ function tick(m,dt){
           b.gkTry=true;
           if(b.unsave)continue;
           const save=p.a.reach*.42+(p.team===0&&m.fx.wall>0?.5:0)+(m.ment[p.team]===-1?.12:0)-(sp-40)/60;
-          if(R()<save){grab(m,i);logIt(m,`${p.team===0?'Big Sam':'Their keeper'} saves.`);return}
+          if(R()<save){grab(m,i);if(m===M)SFX.play('save');logIt(m,`${p.team===0?'Big Sam':'Their keeper'} saves.`);return}
           continue;
         }
         if(d<1.6&&(b.shot<0||b.shot===p.team)){grab(m,i);return}
@@ -697,6 +809,7 @@ function tick(m,dt){
 function take(m,o,own){own.stun=.5;m.ball.own=m.P.indexOf(o);o.dc=.35;o.hold=0}
 function grab(m,i){const b=m.ball;Object.assign(b,{own:i,vx:0,vy:0,shot:-1,gkTry:false,unsave:false});m.P[i].dc=.3;m.P[i].hold=0}
 function goal(m,team){
+  if(m===M)SFX.play(team===0?'goal':'concede');
   m.score[team]++;
   const s=m.P[m.ball.last];
   logIt(m,team===0?`GOAL! ${s&&s.team===0?s.name:'Car Park FC'}. ${m.score[0]}–${m.score[1]}`:`Rovers score${s&&s.team===1?` through ${s.name}`:''}. ${m.score[0]}–${m.score[1]}`);
@@ -704,6 +817,7 @@ function goal(m,team){
   m.ball.vx=m.ball.vy=0;m.pause=1.6;m.pending=1-team;
 }
 function fullTime(m){
+  if(m===M)SFX.play('whistle',3);
   const [a,b]=m.score,res=a>b?'W':a<b?'L':'D';
   const rec=store.get('cpfc-record',{W:0,D:0,L:0});rec[res]++;store.set('cpfc-record',rec);
   logIt(m,`Full time. ${a}–${b}.`);
@@ -756,7 +870,7 @@ function dealHand(m){
 }
 function playCard(i){
   const h=M.hand[i];if(!h||h.used||!M.started||M.over)return;
-  const c=CARD[h.id];h.used=true;
+  const c=CARD[h.id];h.used=true;SFX.play('card',c.r);
   if(c.fx)M.fx[c.fx[0]]=c.fx[1];
   if(c.fn)c.fn(M);
   logIt(M,`${RAR[c.r].name} card: ${c.name}.`);
@@ -851,12 +965,15 @@ function setup(fn){if(M.started||M.over)return;fn();mui()}
 $('#c-ment').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;setup(()=>{M.ment[0]=+b.dataset.v})});
 $('#c-style').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;setup(()=>{M.style=b.dataset.v})});
 $('#m-go').addEventListener('click',()=>{
-  if(M.over){M=newMatch();buildNodes();mdraw();matchIntro();mui();return}
+  if(M.over){M=newMatch();buildNodes();mdraw();matchIntro();mui();SFX.play('deal',M.hand.map(h=>CARD[h.id].r));return}
   if(M.run){M.run=false;mmsg('Paused.','');mui();return}
-  if(!M.started){M.started=true;logIt(M,'Kick-off.');mmsg('Play a card when the moment comes.','')}
+  if(!M.started){SFX.play('whistle',1);$('#m-cover').classList.add('hide');M.started=true;logIt(M,'Kick-off.');mmsg('Play a card when the moment comes.','')}
   else mmsg('Back on.','');
   M.run=true;last=performance.now();mui();if(!raf)raf=requestAnimationFrame(loop);
 });
+const seenMatchTut=()=>{try{return localStorage.getItem('bay-tut-m')==='done'}catch{return false}};
+$('#m-cover-ok').addEventListener('click',()=>{try{localStorage.setItem('bay-tut-m','done')}catch{}$('#m-cover').classList.add('hide');SFX.play('tap')});
+$('#m-how').addEventListener('click',()=>{if(M.run){M.run=false;mmsg('Paused.','');mui()}$('#m-cover').classList.remove('hide')});
 function matchIntro(){
   const t=luckInfo(M.luck);
   mmsg(M.luck?`Today's Bay solved: ${t.name}. ${t.reward}`:'Car Park FC vs Park Lane Rovers. Solve Today\'s Bay fast for a rarer hand.',M.luck?'good':'');
@@ -869,6 +986,7 @@ function route(){
   $('#v-match').classList.toggle('hide',v!=='match');
   $('#tab-puzzle').toggleAttribute('aria-current',v==='puzzle');if(v==='puzzle')$('#tab-puzzle').setAttribute('aria-current','page');
   $('#tab-match').toggleAttribute('aria-current',v==='match');if(v==='match')$('#tab-match').setAttribute('aria-current','page');
+  if(v==='match'&&M&&!M.started&&!seenMatchTut())$('#m-cover').classList.remove('hide');
   if(v!=='match'&&M&&M.run){M.run=false;mmsg('Paused while you were away.','');mui()}
   if(v==='match'&&M&&!M.started&&M.luck!==luckNow()){M.luck=luckNow();dealHand(M);matchIntro();mui()}
 }
@@ -882,6 +1000,7 @@ function start(data){
   if(!D.startAt&&(D.tries.length||P.acts.length)){D.startAt=Date.now();store.set(dayKey,D)}
   draw(P.st);cover();ui();
   if(!D.startAt&&!D.done)say('Press reveal when you\'re ready. Faster solves mean rarer cards.','');
+  if(!seenTut()&&!D.startAt&&!D.done)startTut();
   else if(D.done){say(D.won?`Solved today in ${D.best} touches, ${fmt(D.time)}: ${tierOf(D.time,D.best===PZ.par).name}. New puzzle tomorrow.`:`No tries left today. New puzzle tomorrow.`,D.won?'good':'bad');if(!D.won)showSolution()}
   else if(P.acts.length)say(`${MAXT-P.acts.length} touches left.`,'');
   else say(D.tries.length?`${MAXTRY-D.tries.length} tries left. Read the defenders first.`:'Your move. Read the defenders first.','');
@@ -892,8 +1011,8 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 window.__bayRefresh=()=>{
   const nd=store.get(dayKey,null);
   if(nd){for(const k of Object.keys(D))delete D[k];Object.assign(D,nd)}
-  ladderKey='';cover();if(D.startAt||D.done)draw(P.st);ui();
-  if(D.done&&!P.busy)say(D.won?`Solved today in ${D.best} touches, ${fmt(D.time)}: ${tierOf(D.time,D.best===PZ.par).name}. New puzzle tomorrow.`:'No tries left today. New puzzle tomorrow.',D.won?'good':'bad');
+  ladderKey='';cover();if(!TUT&&(D.startAt||D.done))draw(P.st);ui();
+  if(D.done&&!P.busy&&!TUT)say(D.won?`Solved today in ${D.best} touches, ${fmt(D.time)}: ${tierOf(D.time,D.best===PZ.par).name}. New puzzle tomorrow.`:'No tries left today. New puzzle tomorrow.',D.won?'good':'bad');
   if(M&&!M.started&&M.luck!==luckNow()){M.luck=luckNow();dealHand(M);matchIntro()}
   if(M)mui();
 };

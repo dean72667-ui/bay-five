@@ -17,6 +17,12 @@ A street football game in a single HTML file, no build step. Open `index.html` i
 
 **Ninety**: a 90-second 5-a-side match between Car Park FC and Park Lane Rovers. Set shape and passing style for free before kick-off. During the match your only calls are a hand of five one-use cards (Common, Rare, Epic, Legendary). Cards you draw are kept in a collection.
 
+## Tutorial and sound
+
+First-time visitors get a hands-on practice moment with no clock: pass, dribble, shoot, then two short screens on the time attack and the cards. "How to play" replays it (disabled while the day's clock is running). Ninety shows a one-screen "How it works" overlay the first time. Both remember they were seen with `bay-tut` / `bay-tut-m` in localStorage.
+
+Sound effects are synthesized with the Web Audio API (no audio files): kicks, passes, whistles, goals, saves, and a chime per card rarity. The speaker button in the header mutes them; the choice is kept in `bay-sound`.
+
 ## Accounts (optional)
 
 Guests play with progress saved in their browser only. "Sign in with Google" (Firebase Authentication) saves streak, daily results, card collection and match record to the player's account and merges them across devices. Signing out clears this browser's copy; "Delete account" removes the saved progress and the sign-in.
