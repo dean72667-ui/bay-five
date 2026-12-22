@@ -706,7 +706,7 @@ function endTut(){
   TUT=null;sel=null;hov=null;$('#coach').classList.add('hide');
   cover();
   if(D.startAt||D.done)draw(P.st);
-  say(D.done?'Today\'s puzzle is done. New one tomorrow.':D.startAt?'Clock\'s running. Read the defenders.':'Press reveal when you\'re ready. Faster solves mean rarer cards.','');
+  say(D.done?'Today\'s puzzle is done. New one tomorrow.':D.startAt?'Clock\'s running. Read the defenders.':'Press reveal when you\'re ready. More stars mean rarer cards in the league.','');
   ui();
 }
 async function tutPlay(sp){
@@ -919,6 +919,7 @@ function goal(m,team){
   const s=m.P[m.ball.last];
   logIt(m,team===0?`GOAL! ${s&&s.team===0?s.name:'Car Park FC'}. ${m.score[0]}–${m.score[1]}`:`${m.opp?.name||'Rovers'} score${s&&s.team===1?` through ${s.name}`:''}. ${m.score[0]}–${m.score[1]}`);
   mmsg(team===0?'Goal! Car Park FC.':`${m.opp?.name||'Rovers'} score.`,team===0?'good':'bad');
+  if(m===M)saveLive();
   m.ball.vx=m.ball.vy=0;m.pause=1.6;m.pending=1-team;
 }
 function fullTime(m){
@@ -963,6 +964,8 @@ function subNell(m){
   logIt(m,`Nell on for ${out}.`);
 }
 function dealHand(m){
+  // League hands come from a fixed seed: reloading deals the same five cards. Only more stars change it.
+  const R=m.mode==='league'&&!m.manual?rng(hash(`hand|${m.season}|${CS.div}|${m.md}|${m.luck||'none'}`)):Math.random;
   const info=luckInfo(m.luck),w=info.odds,tot=w.C+w.R+w.E+w.L,ids=[];
   while(ids.length<5){
     let x=R()*tot,r='C';for(const k of['C','R','E','L']){if(x<w[k]){r=k;break}x-=w[k]}
@@ -973,11 +976,11 @@ function dealHand(m){
   if(info.g&&!ids.some(i=>rank(CARD[i].r)>=rank(info.g))){const pool=CARDS.filter(c=>c.r===info.g&&!ids.includes(c.id));ids.sort((a,b)=>rank(CARD[a].r)-rank(CARD[b].r));ids[0]=pool[Math.floor(R()*pool.length)].id}
   ids.sort((a,b)=>'LERC'.indexOf(CARD[a].r)-'LERC'.indexOf(CARD[b].r));
   m.hand=ids.map(id=>({id,used:false}));m.dealt=Date.now();
-  const col=store.get('cpfc-cards',{});for(const id of ids)col[id]=(col[id]||0)+1;store.set('cpfc-cards',col);
 }
+function collect(m){const col=store.get('cpfc-cards',{});for(const h of m.hand)col[h.id]=(col[h.id]||0)+1;store.set('cpfc-cards',col)}
 function playCard(i){
   const h=M.hand[i];if(!h||h.used||!M.started||M.over)return;
-  const c=CARD[h.id];h.used=true;SFX.play('card',c.r);
+  const c=CARD[h.id];h.used=true;SFX.play('card',c.r);queueMicrotask(saveLive);
   if(c.fx)M.fx[c.fx[0]]=c.fx[1];
   if(c.fn)c.fn(M);
   logIt(M,`${RAR[c.r].name} card: ${c.name}.`);
@@ -1037,7 +1040,7 @@ function saveCareer(){store.set(CKEY,CS)}
 const ROUNDS=(()=>{const out=[];for(let r=0;r<7;r++){const a=[0,...[0,1,2,3,4,5,6].map(i=>1+((i+r)%7))],pr=[];for(let i=0;i<4;i++)pr.push([a[i],a[7-i]]);out.push(pr)}return out})();
 function fixture(c=CS){if(c.md>=7)return null;const p=ROUNDS[c.md].find(x=>x.includes(0));return clubById(c.order[p[0]===0?p[1]:p[0]])}
 function randomOpp(){return clubOf(CS.div,Math.floor(Math.random()*7))}
-const leagueLocked=()=>!DEV&&CS.last===DAY;
+const leagueLocked=()=>!DEV&&CS.last===DAY&&!liveOK();
 const ordinal=n=>n+(['th','st','nd','rd'][(n%100-20)%10]||['th','st','nd','rd'][n%100]||'th');
 function poisson(l,r){let k=0,p=1;const L=Math.exp(-l);do{k++;p*=r()}while(p>L);return k-1}
 function simGame(a,b,r){const ra=clubById(a).r,rb=clubById(b).r;return[poisson(clamp(1.3+(ra-rb)*7,.3,3.2),r),poisson(clamp(1.3+(rb-ra)*7,.3,3.2),r)]}
@@ -1049,7 +1052,7 @@ function leagueResult(gf,ga){
   for(const[i,j]of ROUNDS[c.md]){const a=c.order[i],b=c.order[j];
     if(i===0||j===0){const opp=i===0?b:a;rec(c,'cpfc',opp,gf,ga);c.results.push({md:c.md+1,opp,gf,ga})}
     else{const[x,y]=simGame(a,b,r);rec(c,a,b,x,y)}}
-  c.md++;c.last=DAY;
+  c.md++;c.last=DAY;delete c.live;
   if(c.md>=7){
     const pos=standings(c).findIndex(s=>s.id==='cpfc')+1;
     const out=c.div===3&&pos===1?'champions':pos<=2&&c.div<3?'up':pos>=7&&c.div>0?'down':'stay';
@@ -1080,7 +1083,7 @@ function renderLeague(){
   const o=fixture(),n=totalStars(),t=tierFor(n);
   $('#lg-fix').innerHTML=o?`<span class="label">Matchday ${c.md+1} of 7</span><div class="vs">Car Park FC <span style="color:var(--mute)">vs</span> <span style="color:${o.col}">${esc(o.name)}</span></div><span>${STYLE_TXT[o.style]} · strength ${'●'.repeat(clamp(Math.round((o.r-.42)*15),1,5))}${'○'.repeat(5-clamp(Math.round((o.r-.42)*15),1,5))}</span><span class="label">${t?`Today's stars: ${n}★. ${t.reward}`:'No puzzle stars yet today, so normal card odds. Solve Today\'s Bay first for a rarer hand.'}</span>`:'<span class="label">No fixtures left this season.</span>';
   const play=$('#lg-play');play.classList.toggle('hide',!o);
-  const lockedNow=leagueLocked();play.disabled=lockedNow;play.textContent=lockedNow?'Next matchday unlocks tomorrow':(M&&M.mode==='league'&&M.started&&!M.over?'Back to the match':'Play matchday');
+  const lockedNow=leagueLocked();play.disabled=lockedNow;play.textContent=lockedNow?'Next matchday unlocks tomorrow':(liveOK()?'Back to the match':'Play matchday');
   const end=$('#lg-end');end.classList.toggle('hide',!c.over);
   if(c.over){
     const msg={champions:'Premier League champions. A car park team on top of English football.',up:`Promoted to ${DIVS[Math.min(3,c.div+1)].the}!`,down:`Relegated to ${DIVS[Math.max(0,c.div-1)].the}. Back up next season.`,stay:`You stay in ${DIVS[c.div].the} for another season.`}[c.over.out];
@@ -1090,11 +1093,17 @@ function renderLeague(){
   $('#lg-hist').innerHTML=c.history.length?c.history.map(h=>`<li><b>S${h.season}</b>${ordinal(h.pos)} in ${DIVS[h.div].the}${h.out==='up'?', promoted':h.out==='down'?', relegated':h.out==='champions'?', champions':''}</li>`).join(''):'<li>Season 1 in progress.</li>';
 }
 $('#lg-end').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.up)takeUpgrade(b.dataset.up);else if(b.id==='lg-next')nextSeason()});
+const liveOK=()=>{const L=CS.live;return!!(L&&L.season===CS.season&&L.md===CS.md&&CS.md<7)};
+function saveLive(){if(M&&M.mode==='league'&&M.started&&!M.over&&!M.recorded&&M.season===CS.season&&M.md===CS.md){CS.live=JSON.parse(JSON.stringify({...M,run:false}));saveCareer()}}
+function resumeLive(){M=JSON.parse(JSON.stringify(CS.live));M.run=false;return M}
+addEventListener('pagehide',saveLive);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')saveLive()});
 function prepare(mode){
   if(M&&M.run)M.run=false;
   if(mode==='league'){
-    if(leagueLocked()||CS.md>=7)return;
-    if(!(M&&M.mode==='league'&&!M.over&&M.md===CS.md&&M.season===CS.season))M=newMatch({mode:'league',opp:fixture()});
+    const same=M&&M.mode==='league'&&!M.over&&M.md===CS.md&&M.season===CS.season;
+    if(liveOK()){if(!(same&&M.started))resumeLive()}
+    else{if(leagueLocked()||CS.md>=7)return;if(!same)M=newMatch({mode:'league',opp:fixture()})}
   }else if(!(M&&M.mode==='friendly'&&!M.started))M=newMatch({mode:'friendly'});
   buildNodes();mdraw();if(!M.started)matchIntro();else mmsg('Paused. Press resume to carry on.','');mui();location.hash='match';
 }
@@ -1199,8 +1208,10 @@ $('#c-ment').addEventListener('click',e=>{const b=e.target.closest('button');if(
 $('#c-style').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;setup(()=>{M.style=b.dataset.v})});
 $('#m-go').addEventListener('click',()=>{
   if(M.over){if(M.mode==='league'){location.hash='league';return}M=newMatch({mode:'friendly'});buildNodes();mdraw();matchIntro();mui();SFX.play('deal',M.hand.map(h=>CARD[h.id].r));return}
-  if(M.run){M.run=false;mmsg('Paused.','');mui();return}
-  if(!M.started){SFX.play('whistle',1);$('#m-cover').classList.add('hide');M.started=true;logIt(M,'Kick-off.');mmsg('Play a card when the moment comes.','')}
+  if(M.run){M.run=false;saveLive();mmsg('Paused.','');mui();return}
+  if(!M.started){SFX.play('whistle',1);$('#m-cover').classList.add('hide');M.started=true;logIt(M,'Kick-off.');collect(M);
+    if(M.mode==='league'){CS.last=DAY;saveLive();mmsg('Play a card when the moment comes. This match counts: leaving the page saves it, and you carry on from the same minute.','')}
+    else mmsg('Play a card when the moment comes.','')}
   else mmsg('Back on.','');
   M.run=true;last=performance.now();mui();if(!raf)raf=requestAnimationFrame(loop);
 });
@@ -1232,13 +1243,14 @@ addEventListener('hashchange',route);
 
 function start(data){
   if(!DEV&&data&&data.pz&&data.day===DAY&&data.pz.stg===STG&&!D.done){P={st:data.pz.st,acts:data.pz.acts,codes:data.pz.codes,busy:false}}
-  if(data&&data.M&&data.M.hand&&data.M.opp){M=data.M;M.run=false}else M=(!leagueLocked()&&CS.md<7)?newMatch({mode:'league',opp:fixture()}):newMatch({mode:'friendly'});
+  if(liveOK())resumeLive();
+  else if(data&&data.M&&data.M.hand&&data.M.opp&&data.M.mode!=='league'){M=data.M;M.run=false}else M=(!leagueLocked()&&CS.md<7)?newMatch({mode:'league',opp:fixture()}):newMatch({mode:'friendly'});
   buildNodes();mdraw();mui();
-  if(M.started&&!M.over)mmsg('Paused. Press resume to carry on.','');else if(!M.started)matchIntro();
+  if(M.started&&!M.over)mmsg(M.mode==='league'?`Your league match is paused at ${Math.floor(M.t)}'. Press resume to carry on.`:'Paused. Press resume to carry on.','');else if(!M.started)matchIntro();
   if(!D.startAt&&(D.tries.length||P.acts.length)){D.startAt=Date.now();saveDay()}
   renderLeague();
   draw(P.st);cover();ui();
-  if(!D.startAt&&!D.done)say('Press reveal when you\'re ready. Faster solves mean rarer cards.','');
+  if(!D.startAt&&!D.done)say('Press reveal when you\'re ready. More stars mean rarer cards in the league.','');
   if(!seenTut()&&!D.startAt&&!D.done)startTut();
   else if(allDone()){say(`All three puzzles done today: ${totalStars()} of 9 stars. New ones tomorrow.`,'good')}
   else if(P.acts.length)say(`${MAXT-P.acts.length} touches left.`,'');
@@ -1250,6 +1262,7 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 window.__bayRefresh=()=>{
   if(!DEV){DAYREC=normDay(store.get(dayKey,null));const st=stageNow();if(st!==STG||!P.acts.length)setStage(st);else D=DAYREC.puz[STG]}
   CS=loadCareer();renderSquad();
+  if(liveOK()&&!(M&&M.started&&!M.over)){if(M)M.run=false;resumeLive();buildNodes();mdraw()}
   ladderKey='';cover();if(!TUT&&(D.startAt||D.done))draw(P.st);ui();
   if(allDone()&&!P.busy&&!TUT)say(`All three puzzles done today: ${totalStars()} of 9 stars. New ones tomorrow.`,'good');
   if(M&&!M.started&&!M.manual&&M.mode==='league'&&M.luck!==luckNow()){M.luck=luckNow();dealHand(M);matchIntro()}
